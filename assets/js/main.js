@@ -106,7 +106,7 @@ function renderChrome() {
     footerMount.innerHTML = `
       <div class="container footer-inner">
         <div>
-          <strong>DEON<span style="color:var(--lime)">.</span></strong> · Built by ${PROFILE.name} in ${PROFILE.location}
+          <strong>DEON<span style="color:var(--accent)">.</span></strong> · Built by ${PROFILE.name} in ${PROFILE.location}
         </div>
         <div class="footer-links">
           <a href="${resolvePath('apps/index.html')}">Apps (10)</a>
@@ -158,18 +158,18 @@ export function initReveal() {
 /* ---------- Shared Card Builders ---------- */
 export function renderAppCard(app) {
   const accentColors = {
-    lime: 'background:var(--lime-soft); color:var(--lime);',
+    accent: 'background:var(--accent-soft); color:var(--accent);',
     violet: 'background:var(--violet-soft); color:var(--violet);',
     cyan: 'background:var(--cyan-soft); color:var(--cyan);',
     pink: 'background:var(--pink-soft); color:var(--pink);',
-    amber: 'background:var(--amber-soft); color:var(--amber);'
+    slate: 'background:var(--slate-soft); color:var(--slate);',
   };
   return `
     <article class="app-card" data-category="${app.category}">
       <div>
         <div class="app-card__head">
           <div class="app-card__id">
-            <div class="app-icon" style="${accentColors[app.accent] || accentColors.lime}">${app.icon ? `<img src="${resolvePath(app.icon)}" alt="${app.name} icon" loading="lazy">` : app.initials}</div>
+            <div class="app-icon" style="${accentColors[app.accent] || accentColors.accent}">${app.icon ? `<img src="${resolvePath(app.icon)}" alt="${app.name} icon" loading="lazy">` : app.initials}</div>
             <div>
               <h3 class="app-card__title">${app.name}</h3>
               <div class="app-card__cat">${app.category}</div>
@@ -212,16 +212,16 @@ export function renderWebCard(site) {
           <div class="browser-preview__overlay">
             <span class="badge" style="width:fit-content; border-color:rgba(255,255,255,0.16); color:${site.previewAccent}">${site.type}</span>
             <div>
-              <div style="font-family:var(--font-display); font-weight:800; font-size:1.15rem; color:#f3f1ec; line-height:1.2;">${site.previewHeadline}</div>
-              <div style="font-size:0.78rem; color:rgba(243,241,236,0.72); margin-top:4px;">${site.short}</div>
+              <div style="font-family:var(--font-display); font-weight:800; font-size:1.15rem; color:#F1F5F9; line-height:1.2;">${site.previewHeadline}</div>
+              <div style="font-size:0.78rem; color:rgba(241,245,249,0.72); margin-top:4px;">${site.short}</div>
             </div>
           </div>
         </div>` : `
         <div class="browser-preview" style="background:${site.previewTheme}">
           <span class="badge" style="width:fit-content; border-color:rgba(255,255,255,0.16); color:${site.previewAccent}">${site.type}</span>
           <div>
-            <div style="font-family:var(--font-display); font-weight:800; font-size:1.15rem; color:#f3f1ec; line-height:1.2;">${site.previewHeadline}</div>
-            <div style="font-size:0.78rem; color:rgba(243,241,236,0.72); margin-top:4px;">${site.short}</div>
+            <div style="font-family:var(--font-display); font-weight:800; font-size:1.15rem; color:#F1F5F9; line-height:1.2;">${site.previewHeadline}</div>
+            <div style="font-size:0.78rem; color:rgba(241,245,249,0.72); margin-top:4px;">${site.short}</div>
           </div>
         </div>`}
       </div>
@@ -265,7 +265,7 @@ function initGlobalSearch() {
 
   const allReels = [...REELS, ...REELS_ALL.filter(r => !REELS.some(x => x.url === r.url))];
   const index = [
-    ...APPS.map(a => ({ type: 'App', badge: 'lime', title: `${a.name} (${a.version})`, sub: a.short, href: resolvePath('apps/index.html') })),
+    ...APPS.map(a => ({ type: 'App', badge: 'accent', title: `${a.name} (${a.version})`, sub: a.short, href: resolvePath('apps/index.html') })),
     ...WEBSITES.map(w => ({ type: 'Website', badge: 'violet', title: w.name, sub: w.short, href: w.url, external: true })),
     ...allReels.map(r => ({ type: 'Reel', badge: 'pink', title: r.title, sub: r.likes ? `${r.likes} likes · ${r.tag}` : 'Instagram Reel', href: r.url, external: true })),
     ...ARTICLE_CATEGORIES.flatMap(cat => cat.articles.map(art => ({

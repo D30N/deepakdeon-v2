@@ -1,30 +1,36 @@
 /* ==========================================================================
    DEON. Design System Tokens
-   Dark-first creator & developer palette with crisp light-mode parity.
+   Slate Blue Dark — minimal, single blue accent, zero yellow.
+   Dark-first with crisp light-mode parity.
    ========================================================================== */
 
 :root {
   /* Core Surfaces */
-  --bg: #08080c;
-  --bg-elevated: #0f1017;
-  --surface: #13141d;
-  --surface-hover: #191b27;
-  --surface-glass: rgba(15, 16, 23, 0.78);
+  --bg: #0F1115;
+  --bg-elevated: #171A21;
+  --surface: #171A21;
+  --surface-hover: #1D212B;
+  --surface-glass: rgba(15, 17, 21, 0.78);
 
   /* Borders */
   --border: rgba(255, 255, 255, 0.08);
   --border-strong: rgba(255, 255, 255, 0.16);
 
   /* Typography */
-  --ink: #f3f1ec;
-  --ink-muted: #a19eb0;
-  --ink-dim: #6f6c7e;
+  --ink: #F1F5F9;
+  --ink-muted: #94A3B8;
+  --ink-dim: #64748B;
 
-  /* Brand & Category Accents */
-  --lime: #c8f542;
-  --lime-ink: #0a0c04;
-  --lime-soft: rgba(200, 245, 66, 0.12);
+  /* Brand Accent — single soft blue */
+  --accent: #60A5FA;
+  --accent-ink: #0B1220;
+  --accent-soft: rgba(96, 165, 250, 0.12);
 
+  /* Neutral category tone */
+  --slate: #94A3B8;
+  --slate-soft: rgba(148, 163, 184, 0.14);
+
+  /* Category Accents */
   --violet: #8b7bff;
   --violet-soft: rgba(139, 123, 255, 0.14);
 
@@ -33,9 +39,6 @@
 
   --pink: #ff7ad9;
   --pink-soft: rgba(255, 122, 217, 0.14);
-
-  --amber: #fbbf24;
-  --amber-soft: rgba(251, 191, 36, 0.14);
 
   /* Font Families */
   --font-display: 'Archivo', 'Noto Sans Malayalam', system-ui, sans-serif;
@@ -49,9 +52,9 @@
   --radius-xl: 30px;
   --radius-pill: 999px;
 
-  /* Shadows & Glows */
-  --shadow-card: 0 12px 40px -16px rgba(0, 0, 0, 0.7);
-  --shadow-float: 0 24px 60px -20px rgba(0, 0, 0, 0.85);
+  /* Shadows & Glows — softened for a minimal feel */
+  --shadow-card: 0 8px 24px -12px rgba(0, 0, 0, 0.5);
+  --shadow-float: 0 16px 40px -16px rgba(0, 0, 0, 0.6);
 
   /* Layout */
   --max-w: 1180px;
@@ -64,22 +67,25 @@
 }
 
 [data-theme="light"] {
-  --bg: #f6f4ee;
+  --bg: #F8FAFC;
   --bg-elevated: #ffffff;
   --surface: #ffffff;
-  --surface-hover: #f0ede4;
-  --surface-glass: rgba(246, 244, 238, 0.84);
+  --surface-hover: #F1F5F9;
+  --surface-glass: rgba(248, 250, 252, 0.84);
 
-  --border: rgba(18, 18, 26, 0.09);
-  --border-strong: rgba(18, 18, 26, 0.18);
+  --border: rgba(15, 23, 42, 0.09);
+  --border-strong: rgba(15, 23, 42, 0.18);
 
-  --ink: #12121a;
-  --ink-muted: #4c4a58;
-  --ink-dim: #7b7888;
+  --ink: #0F172A;
+  --ink-muted: #475569;
+  --ink-dim: #94A3B8;
 
-  --lime: #166534;
-  --lime-ink: #ffffff;
-  --lime-soft: rgba(22, 101, 52, 0.1);
+  --accent: #2563EB;
+  --accent-ink: #ffffff;
+  --accent-soft: rgba(37, 99, 235, 0.10);
+
+  --slate: #64748B;
+  --slate-soft: rgba(100, 116, 139, 0.12);
 
   --violet: #5b45e0;
   --violet-soft: rgba(91, 69, 224, 0.1);
@@ -90,9 +96,6 @@
   --pink: #c026d3;
   --pink-soft: rgba(192, 38, 211, 0.1);
 
-  --amber: #b45309;
-  --amber-soft: rgba(180, 83, 9, 0.1);
-
-  --shadow-card: 0 12px 32px -14px rgba(18, 18, 26, 0.1);
-  --shadow-float: 0 24px 56px -18px rgba(18, 18, 26, 0.16);
+  --shadow-card: 0 8px 24px -12px rgba(15, 23, 42, 0.08);
+  --shadow-float: 0 16px 40px -16px rgba(15, 23, 42, 0.12);
 }

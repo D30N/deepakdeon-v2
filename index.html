@@ -48,7 +48,7 @@
           <div class="spotlight-card">
             <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
               <span class="eyebrow" style="margin:0">// latest drops</span>
-              <a href="./new/index.html" class="badge badge--lime">See feed →</a>
+              <a href="./new/index.html" class="badge badge--accent">See feed →</a>
             </div>
             <div id="latest-drops" style="display:flex; flex-direction:column; gap:10px;"></div>
           </div>
@@ -149,12 +149,12 @@
           <div class="bento-card col-8" id="about-bio-card"></div>
           <div class="bento-card col-4">
             <div>
-              <span class="eyebrow eyebrow--amber" style="margin-bottom:8px;">// core craft</span>
+              <span class="eyebrow eyebrow--slate" style="margin-bottom:8px;">// core craft</span>
               <h3 class="app-card__title" style="font-size:1.25rem;">What I Build &amp; Share</h3>
               <p class="app-card__desc" style="margin-top:10px;">Focused on lightweight tools that respect user privacy — offline Android apps, zero-upload browser utilities, and clear Malayalam tech education.</p>
             </div>
             <div class="chips">
-              <span class="badge badge--lime">Android / Kotlin</span>
+              <span class="badge badge--accent">Android / Kotlin</span>
               <span class="badge badge--violet">Web Utilities</span>
               <span class="badge badge--cyan">Telegram Bots</span>
               <span class="badge badge--pink">Bilingual EN/ML</span>
@@ -199,7 +199,7 @@
 
     // Fun interactive outline word accent cycler
     const deonWord = document.getElementById('deon-easter');
-    const accents = ['var(--lime)', 'var(--violet)', 'var(--cyan)', 'var(--pink)'];
+    const accents = ['var(--accent)', 'var(--violet)', 'var(--cyan)', 'var(--pink)'];
     let accIdx = 0;
     deonWord?.addEventListener('click', () => {
       accIdx = (accIdx + 1) % accents.length;
@@ -326,7 +326,7 @@
           <div style="font-weight:700; font-size:1.05rem;">${c.title}</div>
           <div style="font-size:0.86rem; color:var(--ink-muted); margin-top:2px;">${c.sub}</div>
         </div>
-        <span class="badge badge--lime">${c.action} ${ICONS.arrowUpRight}</span>
+        <span class="badge badge--accent">${c.action} ${ICONS.arrowUpRight}</span>
       </a>
     `).join('');
   </script>

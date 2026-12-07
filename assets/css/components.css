@@ -33,7 +33,7 @@
 }
 
 .brand__dot {
-  color: var(--lime);
+  color: var(--accent);
 }
 
 .brand__badge {
@@ -69,7 +69,7 @@
 }
 
 .nav-link.is-active {
-  color: var(--lime);
+  color: var(--accent);
 }
 
 .nav-actions {
@@ -95,7 +95,7 @@
 
 .icon-btn:hover {
   background: var(--surface-hover);
-  border-color: var(--lime);
+  border-color: var(--accent);
 }
 
 .icon-btn--square {
@@ -165,12 +165,12 @@
 }
 
 .btn--primary {
-  background: var(--lime);
-  color: var(--lime-ink);
+  background: var(--accent);
+  color: var(--accent-ink);
 }
 
 .btn--primary:hover {
-  box-shadow: 0 8px 24px -6px var(--lime-soft);
+  box-shadow: 0 8px 24px -6px var(--accent-soft);
 }
 
 .btn--secondary {
@@ -181,7 +181,7 @@
 
 .btn--secondary:hover {
   background: var(--surface-hover);
-  border-color: var(--lime);
+  border-color: var(--accent);
 }
 
 .btn--sm {
@@ -223,7 +223,7 @@
   width: 340px;
   height: 340px;
   border-radius: 50%;
-  background: radial-gradient(circle, var(--lime-soft) 0%, transparent 70%);
+  background: radial-gradient(circle, var(--accent-soft) 0%, transparent 70%);
   pointer-events: none;
 }
 
@@ -246,8 +246,8 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--lime);
-  box-shadow: 0 0 0 4px var(--lime-soft);
+  background: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-soft);
 }
 
 .hero-title {
@@ -262,14 +262,14 @@
 
 .hero-title__outline {
   color: transparent;
-  -webkit-text-stroke: 1.8px var(--lime);
+  -webkit-text-stroke: 1.8px var(--accent);
   display: inline-block;
   transition: color var(--t-med), transform var(--t-med);
   cursor: pointer;
 }
 
 .hero-title__outline:hover {
-  color: var(--lime);
+  color: var(--accent);
   transform: translateX(4px);
 }
 
@@ -340,7 +340,8 @@
   color: var(--ink-muted);
 }
 
-.stat-card--lime .stat-card__num { color: var(--lime); }
+.stat-card--accent .stat-card__num { color: var(--accent); }
+.stat-card--slate .stat-card__num { color: var(--slate); }
 .stat-card--violet .stat-card__num { color: var(--violet); }
 .stat-card--cyan .stat-card__num { color: var(--cyan); }
 .stat-card--pink .stat-card__num { color: var(--pink); }
@@ -371,7 +372,7 @@
 }
 
 .spotlight-row:hover {
-  border-color: var(--lime);
+  border-color: var(--accent);
   background: var(--surface-hover);
 }
 
@@ -459,9 +460,9 @@
 }
 
 .chip.is-active {
-  background: var(--lime);
-  color: var(--lime-ink);
-  border-color: var(--lime);
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
   font-weight: 600;
 }
 
@@ -484,7 +485,7 @@
 
 .inline-search input:focus {
   outline: none;
-  border-color: var(--lime);
+  border-color: var(--accent);
 }
 
 .inline-search__icon {
@@ -555,7 +556,7 @@
 }
 
 .app-card:hover {
-  border-color: var(--lime);
+  border-color: var(--accent);
   transform: translateY(-2px);
 }
 
@@ -615,10 +616,16 @@
   white-space: nowrap;
 }
 
-.badge--lime {
-  background: var(--lime-soft);
+.badge--accent {
+  background: var(--accent-soft);
   border-color: transparent;
-  color: var(--lime);
+  color: var(--accent);
+}
+
+.badge--slate {
+  background: var(--slate-soft);
+  border-color: transparent;
+  color: var(--slate);
 }
 
 .badge--violet {
@@ -691,9 +698,9 @@
   background: var(--border-strong);
 }
 
-.browser-dot--r { background: #ff5f57; }
-.browser-dot--y { background: #febc2e; }
-.browser-dot--g { background: #28c840; }
+.browser-dot--r { background: #475569; }
+.browser-dot--y { background: #64748B; }
+.browser-dot--g { background: #94A3B8; }
 
 .browser-frame__url {
   margin-left: 8px;
@@ -828,7 +835,7 @@
 }
 
 .article-row:hover {
-  border-color: var(--lime);
+  border-color: var(--accent);
   background: var(--surface-hover);
   transform: translateX(3px);
 }
@@ -884,7 +891,7 @@
 }
 
 .social-card:hover {
-  border-color: var(--lime);
+  border-color: var(--accent);
   transform: translateY(-2px);
 }
 
@@ -958,7 +965,7 @@
 }
 
 .search-item:hover {
-  border-color: var(--lime);
+  border-color: var(--accent);
   background: var(--surface-hover);
 }
 
@@ -986,7 +993,7 @@
 }
 
 .footer-links a:hover {
-  color: var(--lime);
+  color: var(--accent);
 }
 
 /* ---------- Real media (ported from main site) ---------- */
@@ -1104,14 +1111,14 @@
 }
 
 .coffee-upi {
-  background: #f2f0ea;
-  color: #0a0a0f;
+  background: #F1F5F9;
+  color: #0F172A;
   margin-bottom: 12px;
 }
 
 .coffee-buy {
-  background: var(--lime);
-  color: var(--lime-ink);
+  background: var(--accent);
+  color: var(--accent-ink);
 }
 
 .coffee-upi:active,

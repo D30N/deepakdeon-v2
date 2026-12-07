@@ -24,7 +24,7 @@ body {
   transition: background-color var(--t-med) var(--ease-out), color var(--t-med) var(--ease-out);
 }
 
-/* Subtle ambient background grid & radial wash */
+/* Subtle ambient background wash — single faint accent glow, no grid */
 body::before {
   content: "";
   position: fixed;
@@ -32,13 +32,10 @@ body::before {
   pointer-events: none;
   z-index: -1;
   background:
-    radial-gradient(60% 45% at 15% 0%, var(--violet-soft), transparent 70%),
-    radial-gradient(50% 40% at 88% 12%, var(--lime-soft), transparent 70%),
-    linear-gradient(to right, var(--border) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--border) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 64px 64px, 64px 64px;
+    radial-gradient(55% 40% at 50% 0%, var(--accent-soft), transparent 70%);
+  background-size: 100% 100%;
   mask-image: radial-gradient(ellipse 90% 70% at 50% 10%, #000 45%, transparent 100%);
-  opacity: 0.45;
+  opacity: 0.3;
 }
 
 img, svg {
@@ -61,7 +58,7 @@ button {
 }
 
 :focus-visible {
-  outline: 2px solid var(--lime);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 
@@ -93,14 +90,14 @@ button {
   font-size: 0.8rem;
   font-weight: 500;
   letter-spacing: 0.04em;
-  color: var(--lime);
+  color: var(--accent);
   margin-bottom: 10px;
 }
 
 .eyebrow--violet { color: var(--violet); }
 .eyebrow--cyan { color: var(--cyan); }
 .eyebrow--pink { color: var(--pink); }
-.eyebrow--amber { color: var(--amber); }
+.eyebrow--slate { color: var(--slate); }
 
 .section-head {
   display: flex;

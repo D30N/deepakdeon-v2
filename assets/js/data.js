@@ -17,7 +17,7 @@ export const PROFILE = {
   stats: [
     { value: "50K+", label: "Instagram followers", accent: "pink", href: "https://instagram.com/deepak.deon", icon: "assets/icons/instagram-v2.png" },
     { value: "15K+", label: "Telegram subscribers", accent: "cyan", href: "https://t.me/DeonWrites", icon: "assets/icons/telegram-v2.png" },
-    { value: "17+", label: "Android & Web builds", accent: "lime", href: "/apps/", icon: "assets/icons/projects-v2.png" },
+    { value: "17+", label: "Android & Web builds", accent: "accent", href: "/apps/", icon: "assets/icons/projects-v2.png" },
     { value: "380K+", label: "Article & story reads", accent: "violet", href: "/articles/", icon: "assets/icons/articles-v2.png" }
   ]
 };
@@ -31,7 +31,7 @@ export const APPS = [
     short: "First Malayalam WhatsApp sticker pack app",
     description: "Launched in Nov 2018 with RedLizard and crossed 1 lakh+ downloads. Features 46 curated sticker packs and 1,186 Malayalam stickers.",
     highlights: ["1 Lakh+ Downloads", "46 Packs · 1,186 Stickers", "2018 Pioneer"],
-    accent: "lime",
+    accent: "accent",
     initials: "DN",
     icon: "assets/icons/apps/deonism.png",
     featured: true,
@@ -76,7 +76,7 @@ export const APPS = [
     short: "Offline IOU tracker for lent (കൊടുത്തത്) & borrowed (വാങ്ങിയത്)",
     description: "Track lent and borrowed money completely offline with dedicated home-screen widgets, partial repayment logs, due-date reminders, and full history.",
     highlights: ["Home Widgets", "Malayalam Support", "Due Reminders"],
-    accent: "amber",
+    accent: "slate",
     initials: "BT",
     icon: "assets/icons/apps/borrowtrack.png",
     featured: true,
@@ -121,7 +121,7 @@ export const APPS = [
     short: "Live YouTube subscriber tracker & milestone widget",
     description: "Powered by YouTube Data API v3 with an in-app 1-minute live counter, daily gain/loss tracking, milestone progress bar, and auto-refreshing home widget.",
     highlights: ["Data API v3", "Milestone Bar", "1-Min In-App"],
-    accent: "amber",
+    accent: "slate",
     initials: "YW",
     icon: "assets/icons/apps/youtuw-live.png",
     featured: false,
@@ -136,7 +136,7 @@ export const APPS = [
     short: "Moto-style chop gesture flashlight toggle",
     description: "Toggle your phone's flashlight with a single or double chop gesture. Features accelerometer tuning, sensitivity slider, screen-off listening, and live motion meter.",
     highlights: ["Chop Gesture", "Screen-Off Mode", "Live Motion Meter"],
-    accent: "lime",
+    accent: "accent",
     initials: "CL",
     icon: "assets/icons/apps/choplight.png",
     featured: false,
@@ -188,7 +188,7 @@ export const WEBSITES = [
     displayUrl: "palaikari.deepakdeon.in",
     preview: "assets/img/shots/palaikari.jpg",
     featured: true,
-    previewTheme: "linear-gradient(135deg, #0b3b49 0%, #0f172a 100%)",
+    previewTheme: "linear-gradient(135deg, #131824 0%, #0F1115 100%)",
     previewAccent: "#38bdf8",
     previewHeadline: "പാലായ്ക്കരി ഫിഷ് ഫാം"
   },
@@ -204,7 +204,7 @@ export const WEBSITES = [
     displayUrl: "followcheck.deepakdeon.in",
     preview: "assets/img/shots/instagram-follow-back-checker.jpg",
     featured: true,
-    previewTheme: "linear-gradient(135deg, #1e132f 0%, #12121a 100%)",
+    previewTheme: "linear-gradient(135deg, #131824 0%, #0F1115 100%)",
     previewAccent: "#ff7ad9",
     previewHeadline: "Who doesn't follow you back?"
   },
@@ -220,8 +220,8 @@ export const WEBSITES = [
     displayUrl: "ejtt.deepakdeon.in",
     preview: "assets/img/shots/ejtt-groups.jpg",
     featured: true,
-    previewTheme: "linear-gradient(135deg, #0c2218 0%, #10141d 100%)",
-    previewAccent: "#c8f542",
+    previewTheme: "linear-gradient(135deg, #131824 0%, #0F1115 100%)",
+    previewAccent: "#60A5FA",
     previewHeadline: "Group A · Live Standings"
   },
   {
@@ -236,8 +236,8 @@ export const WEBSITES = [
     displayUrl: "pdftools.deepakdeon.in",
     preview: "assets/img/shots/pdf-editor.jpg",
     featured: false,
-    previewTheme: "linear-gradient(135deg, #271a12 0%, #12121a 100%)",
-    previewAccent: "#fbbf24",
+    previewTheme: "linear-gradient(135deg, #131824 0%, #0F1115 100%)",
+    previewAccent: "#60A5FA",
     previewHeadline: "Client-side PDF Studio"
   },
   {
@@ -252,7 +252,7 @@ export const WEBSITES = [
     displayUrl: "phototools.deepakdeon.in",
     preview: "assets/img/shots/image-compressor.jpg",
     featured: false,
-    previewTheme: "linear-gradient(135deg, #17182c 0%, #0f1017 100%)",
+    previewTheme: "linear-gradient(135deg, #131824 0%, #0F1115 100%)",
     previewAccent: "#8b7bff",
     previewHeadline: "JPG · PNG · WebP Optimizer"
   },
@@ -268,8 +268,8 @@ export const WEBSITES = [
     displayUrl: "oldbridgecafe.deepakdeon.in",
     preview: "assets/img/shots/old-bridge-cafe.jpg",
     featured: false,
-    previewTheme: "linear-gradient(135deg, #1f1916 0%, #111015 100%)",
-    previewAccent: "#fbbf24",
+    previewTheme: "linear-gradient(135deg, #131824 0%, #0F1115 100%)",
+    previewAccent: "#60A5FA",
     previewHeadline: "Old Bridge Cafe · Menu"
   },
   {
@@ -284,7 +284,7 @@ export const WEBSITES = [
     displayUrl: "deondeals.deepakdeon.in",
     preview: "assets/img/shots/deons-deals.jpg",
     featured: false,
-    previewTheme: "linear-gradient(135deg, #251120 0%, #111118 100%)",
+    previewTheme: "linear-gradient(135deg, #131824 0%, #0F1115 100%)",
     previewAccent: "#ff7ad9",
     previewHeadline: "Daily Deals & Bank Strips"
   }
@@ -412,7 +412,7 @@ export const ARTICLE_CATEGORIES = [
     name: "Android / Tech",
     count: "51 articles & guides",
     reads: "188,432 reads",
-    accent: "lime",
+    accent: "accent",
     description: "Deep-dives on Android internals, custom ROMs, APK teardowns, userbots, and everyday digital privacy.",
     articles: [
       {
@@ -2371,7 +2371,7 @@ export const WHATS_NEW = [
   },
   {
     tag: "App Release",
-    accent: "lime",
+    accent: "accent",
     title: "MollywoodSearchApp v2.3.2",
     date: "Updated Release",
     summary: "Added notifications support, pause/resume downloads, and smoother streaming via @MollywoodSearchBot.",
@@ -2380,7 +2380,7 @@ export const WHATS_NEW = [
   },
   {
     tag: "Smartphone Picks",
-    accent: "amber",
+    accent: "slate",
     title: "Handpicked Smartphone Recommendations",
     date: "Updated Nov 2026",
     summary: "Curated budget & mid-range phone recommendation sheet updated regularly for Kerala buyers.",
