@@ -104,17 +104,20 @@ function renderChrome() {
   if (footerMount) {
     footerMount.className = 'site-footer';
     footerMount.innerHTML = `
-      <div class="container footer-inner">
-        <div>
-          <strong>DEON<span style="color:var(--accent)">.</span></strong> · Built by ${PROFILE.name} in ${PROFILE.location}
-        </div>
-        <div class="footer-links">
-          <a href="${resolvePath('apps/index.html')}">Apps (10)</a>
-          <a href="${resolvePath('websites/index.html')}">Websites (7)</a>
-          <a href="${resolvePath('articles/index.html')}">Articles</a>
-          <a href="${resolvePath('new/index.html')}">What's New</a>
-          <a href="https://github.com/d30n" target="_blank" rel="noopener">GitHub</a>
-          <a href="https://instagram.com/deepak.deon" target="_blank" rel="noopener">Instagram</a>
+      <div class="container">
+        <div class="footer-wordmark">DEON<span>.</span></div>
+        <div class="footer-inner">
+          <div>
+            <strong>Deepak Deon</strong> · Built in ${PROFILE.location}
+          </div>
+          <div class="footer-links">
+            <a href="${resolvePath('apps/index.html')}">Apps (10)</a>
+            <a href="${resolvePath('websites/index.html')}">Websites (7)</a>
+            <a href="${resolvePath('articles/index.html')}">Articles</a>
+            <a href="${resolvePath('new/index.html')}">What's New</a>
+            <a href="https://github.com/d30n" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://instagram.com/deepak.deon" target="_blank" rel="noopener">Instagram</a>
+          </div>
         </div>
       </div>
     `;
@@ -155,8 +158,8 @@ export function initReveal() {
   window.addEventListener('hashchange', () => setTimeout(revealInView, 80));
 }
 
-/* ---------- Shared Card Builders ---------- */
-export function renderAppCard(app) {
+/* ---------- Shared Builders: editorial rows & features ---------- */
+export function renderAppCard(app, idx = 0) {
   const accentColors = {
     accent: 'background:var(--accent-soft); color:var(--accent);',
     violet: 'background:var(--violet-soft); color:var(--violet);',
@@ -164,31 +167,30 @@ export function renderAppCard(app) {
     pink: 'background:var(--pink-soft); color:var(--pink);',
     slate: 'background:var(--slate-soft); color:var(--slate);',
   };
+  const num = String(idx + 1).padStart(2, '0');
   return `
-    <article class="app-card" data-category="${app.category}">
-      <div>
-        <div class="app-card__head">
-          <div class="app-card__id">
-            <div class="app-icon" style="${accentColors[app.accent] || accentColors.accent}">${app.icon ? `<img src="${resolvePath(app.icon)}" alt="${app.name} icon" loading="lazy">` : app.initials}</div>
-            <div>
-              <h3 class="app-card__title">${app.name}</h3>
-              <div class="app-card__cat">${app.category}</div>
-            </div>
-          </div>
-          <span class="badge badge--${app.accent}">${app.version}</span>
+    <article class="ed-app-row stagger-item" style="--i:${idx}" data-category="${app.category}">
+      <span class="ed-app-row__num">${num}</span>
+      <div class="ed-app-row__id">
+        <div class="app-icon" style="${accentColors[app.accent] || accentColors.accent}">${app.icon ? `<img src="${resolvePath(app.icon)}" alt="${app.name} icon" loading="lazy">` : app.initials}</div>
+        <div>
+          <h3 class="ed-app-row__name">${app.name}<span class="ed-app-row__ver">${app.version}</span></h3>
+          <div class="ed-app-row__cat">${app.category}</div>
         </div>
-        <p class="app-card__desc" style="margin-top:14px">${app.description}</p>
-        <div class="chips" style="margin-top:12px">
+      </div>
+      <div>
+        <p class="ed-app-row__desc">${app.description}</p>
+        <div class="ed-app-row__tags">
           ${app.highlights.map(h => `<span class="badge">${h}</span>`).join('')}
         </div>
       </div>
-      <div class="app-card__actions">
-        <a class="btn btn--primary btn--sm" href="${app.apk}" target="_blank" rel="noopener">
-          ${ICONS.download} APK
+      <div class="ed-app-row__actions">
+        <a class="ed-app-row__link" href="${app.apk}" target="_blank" rel="noopener">
+          Download APK ${ICONS.arrowUpRight}
         </a>
         ${app.github ? `
-          <a class="btn btn--secondary btn--sm" href="${app.github}" target="_blank" rel="noopener">
-            ${ICONS.github} GitHub
+          <a class="ed-app-row__link ed-app-row__link--ghost" href="${app.github}" target="_blank" rel="noopener">
+            GitHub ${ICONS.arrowUpRight}
           </a>
         ` : `<span class="badge">Private Repo</span>`}
       </div>
@@ -196,44 +198,27 @@ export function renderAppCard(app) {
   `;
 }
 
-export function renderWebCard(site) {
+export function renderWebCard(site, idx = 0) {
+  const flip = idx % 2 === 1 ? ' ed-feature--flip' : '';
   return `
-    <article class="web-card" data-category="${site.category}">
-      <div class="browser-frame">
-        <div class="browser-frame__bar">
+    <article class="ed-feature stagger-item${flip}" style="--i:${idx}" data-category="${site.category}">
+      <a class="ed-feature__media" href="${site.url}" target="_blank" rel="noopener" aria-label="${site.name} — visit website">
+        <div class="ed-feature__bar">
           <span class="browser-dot browser-dot--r"></span>
           <span class="browser-dot browser-dot--y"></span>
           <span class="browser-dot browser-dot--g"></span>
-          <span class="browser-frame__url">${site.displayUrl}</span>
+          <span class="ed-feature__url">${site.displayUrl}</span>
         </div>
-        ${site.preview ? `
-        <div class="browser-preview browser-preview--img">
-          <img src="${resolvePath(site.preview)}" alt="${site.name} preview" loading="lazy">
-          <div class="browser-preview__overlay">
-            <span class="badge" style="width:fit-content; border-color:rgba(255,255,255,0.16); color:${site.previewAccent}">${site.type}</span>
-            <div>
-              <div style="font-family:var(--font-display); font-weight:800; font-size:1.15rem; color:#F1F5F9; line-height:1.2;">${site.previewHeadline}</div>
-              <div style="font-size:0.78rem; color:rgba(241,245,249,0.72); margin-top:4px;">${site.short}</div>
-            </div>
-          </div>
-        </div>` : `
-        <div class="browser-preview" style="background:${site.previewTheme}">
-          <span class="badge" style="width:fit-content; border-color:rgba(255,255,255,0.16); color:${site.previewAccent}">${site.type}</span>
-          <div>
-            <div style="font-family:var(--font-display); font-weight:800; font-size:1.15rem; color:#F1F5F9; line-height:1.2;">${site.previewHeadline}</div>
-            <div style="font-size:0.78rem; color:rgba(241,245,249,0.72); margin-top:4px;">${site.short}</div>
-          </div>
-        </div>`}
-      </div>
-      <div class="web-card__body">
-        <div>
-          <h3 class="app-card__title">${site.name}</h3>
-          <p class="app-card__desc" style="margin-top:8px">${site.description}</p>
-          <div class="chips" style="margin-top:12px">
-            ${site.tags.map(t => `<span class="badge">${t}</span>`).join('')}
-          </div>
+        ${site.preview ? `<img src="${resolvePath(site.preview)}" alt="${site.name} preview" loading="lazy">` : ''}
+      </a>
+      <div class="ed-feature__body">
+        <span class="ed-feature__type">${site.type}</span>
+        <h3 class="ed-feature__title">${site.name}</h3>
+        <p class="ed-feature__desc">${site.description}</p>
+        <div class="ed-feature__tags">
+          ${site.tags.map(t => `<span class="badge">${t}</span>`).join('')}
         </div>
-        <div class="app-card__actions">
+        <div class="ed-feature__cta">
           <a class="btn btn--primary btn--sm" href="${site.url}" target="_blank" rel="noopener">
             Visit Website ${ICONS.arrowUpRight}
           </a>
@@ -373,6 +358,69 @@ function initCoffeeModal() {
   });
 }
 
+/* ---------- Stat count-up ---------- */
+function initCountUp() {
+  const els = Array.from(document.querySelectorAll('[data-count]'));
+  if (!els.length) return;
+  const animate = (el) => {
+    if (el.dataset.done) return;
+    el.dataset.done = '1';
+    const target = parseInt(el.dataset.count, 10) || 0;
+    const suffix = el.dataset.suffix || '';
+    const dur = 1100;
+    const start = performance.now();
+    const tick = (now) => {
+      const p = Math.min(1, (now - start) / dur);
+      const eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = `${Math.round(target * eased)}${suffix}`;
+      if (p < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  };
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          animate(entry.target);
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.4 });
+    els.forEach(el => io.observe(el));
+  } else {
+    els.forEach(animate);
+  }
+}
+
+/* ---------- Scroll choreography: progress bar, nav state, hero parallax ---------- */
+function initScrollFx() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const progress = document.createElement('div');
+  progress.className = 'scroll-progress';
+  progress.id = 'scroll-progress';
+  document.body.appendChild(progress);
+  const header = document.querySelector('.site-header');
+  const heroTitle = document.querySelector('.hero-title');
+  const hero = document.querySelector('.hero');
+  let ticking = false;
+  const onScroll = () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      const y = window.scrollY || 0;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      progress.style.width = max > 0 ? `${(y / max) * 100}%` : '0%';
+      if (header) header.classList.toggle('is-scrolled', y > 8);
+      if (heroTitle && hero && y < hero.offsetHeight) {
+        heroTitle.style.transform = `translateY(${y * 0.12}px)`;
+      }
+      ticking = false;
+    });
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+}
+
 /* ---------- Boot ---------- */
 initTheme();
 document.addEventListener('DOMContentLoaded', () => {
@@ -381,4 +429,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initGlobalSearch();
   initCoffeeModal();
   initReveal();
+  initCountUp();
+  initScrollFx();
 });

@@ -20,16 +20,14 @@
   <main>
     <section class="section">
       <div class="container">
-        <div class="section-head reveal">
-          <div>
-            <span class="eyebrow eyebrow--cyan">// writing · 273+ articles &amp; stories · 380K+ reads</span>
-            <h1 class="section-title">Articles &amp; Memories</h1>
-            <p class="section-sub">Filter by topic, search in English or Malayalam, or open a quick preview with adjustable reading size.</p>
-          </div>
-          <a href="../index.html" class="btn btn--secondary">← Back Home</a>
+        <div class="ed-head reveal">
+          <span class="ed-index">Writing · 273+ articles &amp; stories · 380K+ reads</span>
+          <h1 class="ed-title">Articles &amp; Memories</h1>
+          <p class="ed-lede">Filter by topic, search in English or Malayalam, or open a quick preview with adjustable reading size.</p>
+          <a href="../index.html" class="ed-more u-link">← Back Home</a>
         </div>
 
-        <div class="bento-grid reveal" id="cat-summary" style="margin-bottom:28px;"></div>
+        <div class="ed-list reveal" id="cat-summary" style="margin-bottom:28px;"></div>
 
         <div class="filter-bar reveal">
           <div class="chips" id="article-filters" role="tablist" aria-label="Filter articles by category">
@@ -49,9 +47,9 @@
 
         <div class="article-list reveal" id="article-list"></div>
 
-        <div class="bento-card reveal" style="margin-top:28px; text-align:center;">
-          <div style="font-family:var(--font-mono); font-size:0.85rem; color:var(--accent);">"എനിക്ക് എഴുതാൻ അല്ലേ അറിയൂ, വായിക്കാൻ അറിയില്ലല്ലോ.."</div>
-          <p class="app-card__desc">Full archive of 189+ categorized posts is hosted across <a href="https://deepakdeon.in/android/" target="_blank" rel="noopener" style="text-decoration:underline;">/android/</a>, <a href="https://deepakdeon.in/telegram/" target="_blank" rel="noopener" style="text-decoration:underline;">/telegram/</a>, <a href="https://deepakdeon.in/reels/" target="_blank" rel="noopener" style="text-decoration:underline;">/reels/</a>, and <a href="https://deepakdeon.in/memories/" target="_blank" rel="noopener" style="text-decoration:underline;">/memories/</a>.</p>
+        <div class="ed-quote reveal">
+          <div class="ed-quote__line">"എനിക്ക് എഴുതാൻ അല്ലേ അറിയൂ, വായിക്കാൻ അറിയില്ലല്ലോ.."</div>
+          <p class="ed-quote__note">Full archive of 189+ categorized posts is hosted across <a href="https://deepakdeon.in/android/" target="_blank" rel="noopener">/android/</a>, <a href="https://deepakdeon.in/telegram/" target="_blank" rel="noopener">/telegram/</a>, <a href="https://deepakdeon.in/reels/" target="_blank" rel="noopener">/reels/</a>, and <a href="https://deepakdeon.in/memories/" target="_blank" rel="noopener">/memories/</a>.</p>
         </div>
       </div>
     </section>
@@ -83,25 +81,16 @@
     import { ICONS } from '../assets/js/main.js';
 
     const catSummary = document.getElementById('cat-summary');
-    catSummary.innerHTML = ARTICLE_CATEGORIES.map(c => `
-      <button type="button" class="bento-card col-3 col-6" data-jump="${c.id}" style="text-align:left; grid-column: span 3;">
-        <div style="display:flex; align-items:center; justify-content:space-between; width:100%;">
-          <span class="badge badge--${c.accent}">${c.count}</span>
-        </div>
+    catSummary.innerHTML = ARTICLE_CATEGORIES.map((c, i) => `
+      <button type="button" class="ed-cat-row stagger-item" style="--i:${i}" data-jump="${c.id}">
+        <span class="ed-cat-row__count">${c.count}</span>
         <div>
-          <div style="font-family:var(--font-display); font-weight:800; font-size:1.1rem;">${c.name}</div>
-          <div style="font-family:var(--font-mono); font-size:0.76rem; color:var(--ink-muted); margin-top:4px;">${c.reads}</div>
+          <div class="ed-cat-row__name">${c.name}</div>
+          <div class="ed-cat-row__desc">${c.description}</div>
         </div>
+        <span class="ed-cat-row__reads">${c.reads}</span>
       </button>
     `).join('');
-
-    // Fix 3-col responsiveness on desktop for summary cards
-    const style = document.createElement('style');
-    style.textContent = `
-      @media (max-width: 960px) { #cat-summary > button { grid-column: span 6 !important; } }
-      @media (max-width: 560px) { #cat-summary > button { grid-column: span 12 !important; } }
-    `;
-    document.head.appendChild(style);
 
     let currentCat = 'all';
     let currentQuery = '';
@@ -130,7 +119,7 @@
 
       listEl.innerHTML = filtered.length
         ? filtered.map((a, i) => `
-            <button type="button" class="article-row" data-idx="${i}" style="width:100%; text-align:left;">
+            <button type="button" class="article-row stagger-item" style="--i:${i}; width:100%; text-align:left;" data-idx="${i}">
               <div class="article-row__left">
                 <span class="article-row__num">${a.num}</span>
                 <div>
@@ -145,7 +134,7 @@
               </div>
             </button>
           `).join('')
-        : `<div class="bento-card" style="text-align:center; color:var(--ink-muted);">No articles match "${currentQuery}".</div>`;
+        : `<div class="ed-empty">No articles match "${currentQuery}".</div>`;
 
       listEl.querySelectorAll('.article-row').forEach((btn, idx) => {
         btn.addEventListener('click', () => openReader(filtered[idx]));

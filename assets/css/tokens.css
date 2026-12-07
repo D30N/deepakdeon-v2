@@ -57,13 +57,15 @@
   --shadow-float: 0 16px 40px -16px rgba(0, 0, 0, 0.6);
 
   /* Layout */
-  --max-w: 1180px;
+  --max-w: 1240px;
   --nav-h: 72px;
+  --measure: 62ch;
 
   /* Motion */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --t-fast: 160ms;
   --t-med: 280ms;
+  --t-slow: 520ms;
 }
 
 [data-theme="light"] {

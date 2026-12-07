@@ -125,14 +125,157 @@ button {
 }
 
 .section {
-  padding: 72px 0;
+  padding: 120px 0;
 }
 
 .section--tight {
-  padding: 44px 0;
+  padding: 72px 0;
 }
 
-/* Scroll Reveal — Safe by default, never traps elements invisible */
+/* ---------- Editorial section headers ---------- */
+.ed-head {
+  margin-bottom: 56px;
+}
+
+.ed-index {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  margin-bottom: 16px;
+}
+
+.ed-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(2.4rem, 5vw, 3.9rem);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+}
+
+.ed-lede {
+  margin: 18px 0 0;
+  color: var(--ink-muted);
+  font-size: clamp(1.05rem, 1.6vw, 1.22rem);
+  line-height: 1.65;
+  max-width: var(--measure);
+}
+
+.ed-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 22px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--ink);
+}
+
+/* Animated underline text link */
+.u-link {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1.5px;
+  background-repeat: no-repeat;
+  background-position: left calc(100% - 0px);
+  transition: background-size 320ms var(--ease-out);
+  padding-bottom: 2px;
+}
+
+.u-link:hover {
+  background-size: 100% 1.5px;
+}
+
+/* ---------- Scroll progress bar ---------- */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  width: 0;
+  background: var(--accent);
+  z-index: 80;
+}
+
+/* ---------- Hero entrance: masked line reveal ---------- */
+.hero-line {
+  display: block;
+  overflow: hidden;
+}
+
+.hero-line > span {
+  display: block;
+  transform: translateY(112%);
+  opacity: 0;
+  animation: hero-line-up 900ms var(--ease-out) forwards;
+}
+
+.hero-line:nth-child(1) > span { animation-delay: 80ms; }
+.hero-line:nth-child(2) > span { animation-delay: 200ms; }
+.hero-line:nth-child(3) > span { animation-delay: 320ms; }
+
+@keyframes hero-line-up {
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.hero-fade {
+  opacity: 0;
+  transform: translateY(14px);
+  animation: hero-fade-in 700ms var(--ease-out) forwards;
+  animation-delay: 480ms;
+}
+
+.hero-fade--2 { animation-delay: 620ms; }
+.hero-fade--3 { animation-delay: 760ms; }
+
+@keyframes hero-fade-in {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- Slow keyword marquee ---------- */
+.marquee {
+  overflow: hidden;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 0;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.marquee__track {
+  display: flex;
+  width: max-content;
+  gap: 0;
+  animation: marquee-scroll 36s linear infinite;
+}
+
+.marquee:hover .marquee__track {
+  animation-play-state: paused;
+}
+
+.marquee__track span {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+  padding: 0 22px;
+  white-space: nowrap;
+}
+
+.marquee__track span b {
+  color: var(--accent);
+  font-weight: 800;
+}
+
+@keyframes marquee-scroll {
+  to { transform: translateX(-50%); }
+}
+
+/* ---------- Scroll Reveal — Safe by default, never traps elements invisible ---------- */
 .reveal {
   opacity: 0;
   transform: translateY(18px);
@@ -151,9 +294,18 @@ button {
     transform: none;
     transition: none;
   }
+  .hero-line > span,
+  .hero-fade {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+  .marquee__track { animation: none; }
+  .reveal.is-visible .stagger-item { animation: none; }
 }
 
 @media (max-width: 640px) {
   .container { padding: 0 16px; }
-  .section { padding: 52px 0; }
+  .section { padding: 72px 0; }
+  .ed-head { margin-bottom: 36px; }
 }

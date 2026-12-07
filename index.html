@@ -18,54 +18,61 @@
   <header id="site-header"></header>
 
   <main>
-    <!-- Hero Bento -->
+    <!-- Hero — open editorial -->
     <section class="hero" id="home">
-      <div class="container hero-grid">
-        <div class="hero-main reveal">
-          <div>
-            <div class="status-pill">
-              <span class="status-dot"></span>
-              <span>hello there · kochi, kerala</span>
-            </div>
-            <h1 class="hero-title">
-              DEEPAK<br>
-              <span class="hero-title__outline" id="deon-easter" title="Click to cycle accent">DEON</span><br>
-              HERE.
-            </h1>
-            <p class="hero-role">
-              Hi! I'm Deepak Deon — a <span class="role-rotator" id="role-rotator">Android developer</span> building practical apps, privacy-first web tools, and Malayalam &amp; English tech content.
-            </p>
-          </div>
-          <div class="hero-ctas">
+      <div class="container">
+        <div class="hero__meta hero-fade">
+          <span class="status-pill">
+            <span class="status-dot"></span>
+            <span>hello there · kochi, kerala</span>
+          </span>
+        </div>
+        <h1 class="hero-title">
+          <span class="hero-line"><span>Deepak</span></span>
+          <span class="hero-line"><span class="hero-title__outline" id="deon-easter" title="Click to cycle accent">Deon</span></span>
+          <span class="hero-line"><span>Here<span class="hero-title__dot">.</span></span></span>
+        </h1>
+        <div class="hero__intro">
+          <p class="hero-role hero-fade hero-fade--2">
+            Hi! I'm Deepak Deon — a <span class="role-rotator" id="role-rotator">Android developer</span> building practical apps, privacy-first web tools, and Malayalam &amp; English tech content.
+          </p>
+          <div class="hero-ctas hero-fade hero-fade--2">
             <a href="#work" class="btn btn--primary">Explore Apps &amp; Web ↓</a>
             <a href="./new/index.html" class="btn btn--secondary">What's New</a>
             <a href="#contact" class="btn btn--secondary">Get in Touch</a>
           </div>
         </div>
-
-        <div class="hero-bento reveal">
-          <div class="stats-bento" id="stats-grid"></div>
-          <div class="spotlight-card">
-            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
-              <span class="eyebrow" style="margin:0">// latest drops</span>
-              <a href="./new/index.html" class="badge badge--accent">See feed →</a>
-            </div>
-            <div id="latest-drops" style="display:flex; flex-direction:column; gap:10px;"></div>
-          </div>
+        <div class="hero__scroll hero-fade hero-fade--3">Scroll to explore</div>
+        <div class="stats-strip hero-fade hero-fade--3" id="stats-grid"></div>
+      </div>
+      <div class="marquee hero-fade hero-fade--3" aria-hidden="true">
+        <div class="marquee__track">
+          <span>Android Apps <b>·</b></span><span>Web Tools <b>·</b></span><span>Telegram Bots <b>·</b></span><span>Malayalam Tech <b>·</b></span><span>Reels <b>·</b></span><span>Memories <b>·</b></span><span>Privacy First <b>·</b></span><span>Open Source <b>·</b></span>
+          <span>Android Apps <b>·</b></span><span>Web Tools <b>·</b></span><span>Telegram Bots <b>·</b></span><span>Malayalam Tech <b>·</b></span><span>Reels <b>·</b></span><span>Memories <b>·</b></span><span>Privacy First <b>·</b></span><span>Open Source <b>·</b></span>
         </div>
+      </div>
+    </section>
+
+    <!-- Latest drops -->
+    <section class="section section--tight">
+      <div class="container">
+        <div class="ed-head reveal">
+          <span class="ed-index">Latest drops</span>
+          <h2 class="ed-title">Fresh off the workbench</h2>
+          <a href="./new/index.html" class="ed-more u-link">See the full feed →</a>
+        </div>
+        <div class="ed-list reveal" id="latest-drops"></div>
       </div>
     </section>
 
     <!-- Featured Android Apps -->
     <section class="section" id="work">
       <div class="container">
-        <div class="section-head reveal">
-          <div>
-            <span class="eyebrow">// 01 · android engineering</span>
-            <h2 class="section-title">Featured Android Apps</h2>
-            <p class="section-sub">Clean, ad-free utilities, offline finance trackers, and live widgets built for everyday Android users.</p>
-          </div>
-          <a href="./apps/index.html" class="btn btn--secondary">View all 10 apps →</a>
+        <div class="ed-head reveal">
+          <span class="ed-index">01 — Android engineering</span>
+          <h2 class="ed-title">Featured Android Apps</h2>
+          <p class="ed-lede">Clean, ad-free utilities, offline finance trackers, and live widgets built for everyday Android users.</p>
+          <a href="./apps/index.html" class="ed-more u-link">View all 10 apps →</a>
         </div>
 
         <div class="filter-bar reveal">
@@ -78,35 +85,34 @@
           </div>
         </div>
 
-        <div class="bento-grid reveal" id="home-apps-grid"></div>
+        <div class="ed-list reveal" id="home-apps-grid"></div>
       </div>
     </section>
 
     <!-- Featured Web Projects -->
-    <section class="section section--tight">
+    <section class="section">
       <div class="container">
-        <div class="section-head reveal">
-          <div>
-            <span class="eyebrow eyebrow--violet">// 02 · web builds &amp; browser tools</span>
-            <h2 class="section-title">Shipped Web Projects</h2>
-            <p class="section-sub">Client booking sites, live Google Sheets scoreboards, and 100% client-side privacy tools in English &amp; Malayalam.</p>
-          </div>
-          <a href="./websites/index.html" class="btn btn--secondary">View all 7 web projects →</a>
+        <div class="ed-head reveal">
+          <span class="ed-index">02 — Web builds &amp; browser tools</span>
+          <h2 class="ed-title">Shipped Web Projects</h2>
+          <p class="ed-lede">Client booking sites, live Google Sheets scoreboards, and 100% client-side privacy tools in English &amp; Malayalam.</p>
+          <a href="./websites/index.html" class="ed-more u-link">View all 7 web projects →</a>
         </div>
 
-        <div class="bento-grid reveal" id="home-web-grid"></div>
+        <div class="ed-features reveal" id="home-web-grid"></div>
       </div>
     </section>
 
     <!-- Popular Reels -->
     <section class="section" id="reels">
       <div class="container">
-        <div class="section-head reveal">
-          <div>
-            <span class="eyebrow eyebrow--pink">// 03 · most loved on instagram</span>
-            <h2 class="section-title">Popular Reels</h2>
-            <p class="section-sub">50K+ community built through bite-sized Malayalam &amp; English tech tutorials.</p>
-          </div>
+        <div class="ed-head reveal">
+          <span class="ed-index">03 — Most loved on Instagram</span>
+          <h2 class="ed-title">Popular Reels</h2>
+          <p class="ed-lede">50K+ community built through bite-sized Malayalam &amp; English tech tutorials.</p>
+        </div>
+
+        <div class="filter-bar reveal">
           <div class="inline-search">
             <span class="inline-search__icon">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
@@ -120,40 +126,35 @@
     </section>
 
     <!-- Articles & Stories -->
-    <section class="section section--tight" id="articles">
+    <section class="section" id="articles">
       <div class="container">
-        <div class="section-head reveal">
-          <div>
-            <span class="eyebrow eyebrow--cyan">// 04 · articles &amp; memoirs</span>
-            <h2 class="section-title">Read &amp; Explore</h2>
-            <p class="section-sub">273+ tech guides, Telegram deep-dives, reel companions, and personal Malayalam stories.</p>
-          </div>
-          <a href="./articles/index.html" class="btn btn--secondary">Browse article hub →</a>
+        <div class="ed-head reveal">
+          <span class="ed-index">04 — Articles &amp; memoirs</span>
+          <h2 class="ed-title">Read &amp; Explore</h2>
+          <p class="ed-lede">273+ tech guides, Telegram deep-dives, reel companions, and personal Malayalam stories.</p>
+          <a href="./articles/index.html" class="ed-more u-link">Browse article hub →</a>
         </div>
 
-        <div class="bento-grid reveal" id="home-articles-grid"></div>
+        <div class="ed-list reveal" id="home-articles-grid"></div>
       </div>
     </section>
 
-    <!-- About & Connect Bento -->
+    <!-- About & Connect -->
     <section class="section" id="about">
       <div class="container">
-        <div class="section-head reveal">
-          <div>
-            <span class="eyebrow">// 05 · behind the screen</span>
-            <h2 class="section-title">About &amp; Connect</h2>
-          </div>
+        <div class="ed-head reveal">
+          <span class="ed-index">05 — Behind the screen</span>
+          <h2 class="ed-title">About &amp; Connect</h2>
         </div>
 
-        <div class="bento-grid reveal">
-          <div class="bento-card col-8" id="about-bio-card"></div>
-          <div class="bento-card col-4">
-            <div>
-              <span class="eyebrow eyebrow--slate" style="margin-bottom:8px;">// core craft</span>
-              <h3 class="app-card__title" style="font-size:1.25rem;">What I Build &amp; Share</h3>
-              <p class="app-card__desc" style="margin-top:10px;">Focused on lightweight tools that respect user privacy — offline Android apps, zero-upload browser utilities, and clear Malayalam tech education.</p>
-            </div>
-            <div class="chips">
+        <div class="ed-about reveal">
+          <div class="ed-about__label">
+            <span class="eyebrow">// a little about myself</span>
+            <h3 class="app-card__title" style="font-size:1.35rem;">From Android Community posts to shipping apps &amp; stories</h3>
+          </div>
+          <div>
+            <div class="ed-about__bio" id="about-bio-card"></div>
+            <div class="ed-craft">
               <span class="badge badge--accent">Android / Kotlin</span>
               <span class="badge badge--violet">Web Utilities</span>
               <span class="badge badge--cyan">Telegram Bots</span>
@@ -161,23 +162,26 @@
               <span class="badge">UI Design</span>
               <span class="badge">Photography</span>
             </div>
+            <div class="ed-about__links">
+              <a class="btn btn--secondary btn--sm" href="https://t.me/DeonWrites" target="_blank" rel="noopener">DeonWrites on Telegram ↗</a>
+              <a class="btn btn--secondary btn--sm" href="https://instagram.com/oldbridgemurinjapuzha" target="_blank" rel="noopener">Photography @oldbridgemurinjapuzha ↗</a>
+              <a class="btn btn--secondary btn--sm" href="./articles/index.html#memories">Read Memoirs</a>
+            </div>
           </div>
         </div>
 
-        <div class="social-grid reveal" id="social-grid" style="margin-top:18px;"></div>
+        <div class="ed-socials reveal" id="social-grid"></div>
       </div>
     </section>
 
     <!-- Contact -->
-    <section class="section section--tight" id="contact">
+    <section class="section" id="contact">
       <div class="container">
-        <div class="section-head reveal">
-          <div>
-            <span class="eyebrow">// 06 · got something in mind?</span>
-            <h2 class="section-title">Reach Out</h2>
-            <p class="section-sub">Available for app/web builds, brand collaborations, or just saying hi from Kochi.</p>
-          </div>
+        <div class="ed-head reveal">
+          <span class="ed-index">06 — Got something in mind?</span>
+          <h2 class="ed-title">Reach Out</h2>
         </div>
+        <p class="ed-contact-lede reveal">Available for app &amp; web builds, brand collaborations, <em>or just saying hi from Kochi.</em></p>
         <div class="contact-list reveal" id="contact-grid"></div>
       </div>
     </section>
@@ -206,26 +210,28 @@
       deonWord.style.webkitTextStrokeColor = accents[accIdx];
     });
 
-    // Stats Bento
-    document.getElementById('stats-grid').innerHTML = PROFILE.stats.map(s => `
-      <a class="stat-card stat-card--${s.accent}" href="${s.href.startsWith('/') ? '.' + s.href + 'index.html' : s.href}" ${s.href.startsWith('http') ? 'target="_blank" rel="noopener"' : ''}>
-        ${s.icon ? `<img class="stat-card__icon" src="${resolvePath(s.icon)}" alt="" loading="lazy">` : ''}
-        <div class="stat-card__num">${s.value}</div>
-        <div class="stat-card__label">${s.label}</div>
+    // Stats strip with count-up data
+    document.getElementById('stats-grid').innerHTML = PROFILE.stats.map(s => {
+      const m = s.value.match(/^(\d+)(.*)$/);
+      const num = m ? m[1] : s.value;
+      const suffix = m ? m[2] : '';
+      return `
+      <a class="stat-strip__item" href="${s.href.startsWith('/') ? '.' + s.href + 'index.html' : s.href}" ${s.href.startsWith('http') ? 'target="_blank" rel="noopener"' : ''}>
+        ${s.icon ? `<img class="stat-strip__icon" src="${resolvePath(s.icon)}" alt="" loading="lazy">` : ''}
+        <div class="stat-strip__num" data-count="${num}" data-suffix="${suffix}">${s.value}</div>
+        <div class="stat-strip__label">${s.label}</div>
       </a>
-    `).join('');
+    `;}).join('');
 
-    // Latest drops spotlight
-    document.getElementById('latest-drops').innerHTML = WHATS_NEW.slice(0, 3).map(item => `
-      <a class="spotlight-row" href="${item.href.startsWith('/') ? '.' + item.href + 'index.html' : item.href}" ${item.href.startsWith('http') ? 'target="_blank" rel="noopener"' : ''}>
-        <div class="spotlight-row__meta">
-          <span class="badge badge--${item.accent}">${item.tag}</span>
-          <div style="min-width:0">
-            <div class="spotlight-row__title">${item.title}</div>
-            <div class="spotlight-row__sub">${item.date}</div>
-          </div>
+    // Latest drops — editorial rows
+    document.getElementById('latest-drops').innerHTML = WHATS_NEW.slice(0, 3).map((item, i) => `
+      <a class="ed-drop-row stagger-item" style="--i:${i}" href="${item.href.startsWith('/') ? '.' + item.href + 'index.html' : item.href}" ${item.href.startsWith('http') ? 'target="_blank" rel="noopener"' : ''}>
+        <span class="ed-drop-row__num">0${i + 1}</span>
+        <div>
+          <h3 class="ed-drop-row__title">${item.title}</h3>
+          <div class="ed-drop-row__sub">${item.summary}</div>
         </div>
-        ${ICONS.arrowUpRight}
+        <span class="ed-drop-row__meta"><span class="badge badge--${item.accent}">${item.tag}</span><span>${item.date}</span>${ICONS.arrowUpRight}</span>
       </a>
     `).join('');
 
@@ -235,7 +241,7 @@
       const list = filter === 'Featured'
         ? APPS.filter(a => a.featured)
         : APPS.filter(a => a.category === filter);
-      appsGrid.innerHTML = list.slice(0, 4).map(a => `<div class="col-6">${renderAppCard(a)}</div>`).join('');
+      appsGrid.innerHTML = list.slice(0, 4).map((a, i) => renderAppCard(a, i)).join('');
     }
     drawHomeApps('Featured');
     document.getElementById('home-app-filters').addEventListener('click', (e) => {
@@ -249,7 +255,7 @@
     // Featured Websites
     document.getElementById('home-web-grid').innerHTML = WEBSITES
       .filter(w => w.featured)
-      .map(w => `<div class="col-4">${renderWebCard(w)}</div>`)
+      .map((w, i) => renderWebCard(w, i))
       .join('');
 
     // Reels strip + live filter
@@ -258,17 +264,13 @@
       const query = q.trim().toLowerCase();
       const filtered = query ? REELS.filter(r => `${r.title} ${r.tag}`.toLowerCase().includes(query)) : REELS;
       reelsStrip.innerHTML = filtered.length
-        ? filtered.map(r => `
-            <a class="reel-card" href="${r.url}" target="_blank" rel="noopener">
+        ? filtered.map((r, i) => `
+            <a class="reel-card stagger-item" style="--i:${i}" href="${r.url}" target="_blank" rel="noopener">
               ${r.thumb ? `<img class="reel-card__thumb" src="${resolvePath(r.thumb)}" alt="" loading="lazy">` : ''}
-              <div class="reel-card__top">
+              <h3 class="reel-card__title">${r.title}</h3>
+              <div class="reel-card__meta">
                 <span class="badge badge--pink">${r.tag}</span>
                 <span class="reel-card__likes">♥ ${r.likes}</span>
-              </div>
-              <h3 class="reel-card__title">${r.title}</h3>
-              <div style="font-family:var(--font-mono); font-size:0.74rem; color:var(--ink-dim); display:flex; align-items:center; justify-content:space-between;">
-                <span>Watch on Instagram</span>
-                ${ICONS.arrowUpRight}
               </div>
             </a>
           `).join('')
@@ -277,54 +279,38 @@
     drawReels();
     document.getElementById('home-reel-search').addEventListener('input', (e) => drawReels(e.target.value));
 
-    // Article Category Bento
-    document.getElementById('home-articles-grid').innerHTML = ARTICLE_CATEGORIES.map(cat => `
-      <a class="cat-card col-6" href="./articles/index.html#${cat.id}">
-        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
-          <span class="badge badge--${cat.accent}">${cat.count}</span>
-          ${ICONS.arrowUpRight}
-        </div>
+    // Article Category index — editorial rows
+    document.getElementById('home-articles-grid').innerHTML = ARTICLE_CATEGORIES.map((cat, i) => `
+      <a class="ed-cat-row stagger-item" style="--i:${i}" href="./articles/index.html#${cat.id}">
+        <span class="ed-cat-row__count">${cat.count}</span>
         <div>
-          <h3 class="cat-card__title">${cat.name}</h3>
-          <p class="app-card__desc" style="margin-top:8px;">${cat.description}</p>
+          <div class="ed-cat-row__name">${cat.name}</div>
+          <div class="ed-cat-row__desc">${cat.description}</div>
         </div>
-        <div class="cat-card__metrics">${cat.reads}</div>
+        <span class="ed-cat-row__reads">${cat.reads}</span>
       </a>
     `).join('');
 
     // About Bio
-    document.getElementById('about-bio-card').innerHTML = `
-      <div>
-        <span class="eyebrow" style="margin-bottom:8px;">// a little about myself</span>
-        <h3 class="app-card__title" style="font-size:1.35rem;">From Android Community posts to shipping apps &amp; stories</h3>
-        <div style="margin-top:14px; display:flex; flex-direction:column; gap:12px; color:var(--ink-muted);">
-          ${PROFILE.bio.map(p => `<p style="margin:0;">${p}</p>`).join('')}
-        </div>
-      </div>
-      <div style="display:flex; flex-wrap:wrap; gap:10px;">
-        <a class="btn btn--secondary btn--sm" href="https://t.me/DeonWrites" target="_blank" rel="noopener">DeonWrites on Telegram ${ICONS.arrowUpRight}</a>
-        <a class="btn btn--secondary btn--sm" href="https://instagram.com/oldbridgemurinjapuzha" target="_blank" rel="noopener">Photography @oldbridgemurinjapuzha ${ICONS.arrowUpRight}</a>
-        <a class="btn btn--secondary btn--sm" href="./articles/index.html#memories">Read Memoirs</a>
-      </div>
-    `;
+    document.getElementById('about-bio-card').innerHTML = PROFILE.bio.map(p => `<p>${p}</p>`).join('');
 
-    // Socials
-    document.getElementById('social-grid').innerHTML = SOCIALS.map(s => `
-      <a class="social-card" href="${s.url}" target="_blank" rel="noopener">
-        <div style="min-width:0">
-          <div class="social-card__name">${s.name}</div>
-          <div class="social-card__handle">${s.handle}</div>
+    // Socials — editorial link rows
+    document.getElementById('social-grid').innerHTML = SOCIALS.map((s, i) => `
+      <a class="ed-social-row stagger-item" style="--i:${i}" href="${s.url}" target="_blank" rel="noopener">
+        <div>
+          <div class="ed-social-row__name">${s.name}</div>
+          <div class="ed-social-row__handle">${s.handle}</div>
         </div>
-        ${ICONS.arrowUpRight}
+        <span class="ed-social-row__meta">${s.meta} ${ICONS.arrowUpRight}</span>
       </a>
     `).join('');
 
     // Contacts
-    document.getElementById('contact-grid').innerHTML = CONTACTS.map(c => `
-      <a class="article-row" href="${c.url}" ${c.coffee ? 'data-coffee-open' : (c.url.startsWith('http') ? 'target="_blank" rel="noopener"' : '')}>
+    document.getElementById('contact-grid').innerHTML = CONTACTS.map((c, i) => `
+      <a class="article-row stagger-item" style="--i:${i}" href="${c.url}" ${c.coffee ? 'data-coffee-open' : (c.url.startsWith('http') ? 'target="_blank" rel="noopener"' : '')}>
         <div>
-          <div style="font-weight:700; font-size:1.05rem;">${c.title}</div>
-          <div style="font-size:0.86rem; color:var(--ink-muted); margin-top:2px;">${c.sub}</div>
+          <div style="font-weight:700; font-size:1.15rem;">${c.title}</div>
+          <div style="font-size:0.88rem; color:var(--ink-muted); margin-top:2px;">${c.sub}</div>
         </div>
         <span class="badge badge--accent">${c.action} ${ICONS.arrowUpRight}</span>
       </a>

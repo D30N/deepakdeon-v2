@@ -20,13 +20,11 @@
   <main>
     <section class="section">
       <div class="container">
-        <div class="section-head reveal">
-          <div>
-            <span class="eyebrow eyebrow--violet">// web projects · 19 built · 7 live showcases</span>
-            <h1 class="section-title">Websites &amp; Browser Tools</h1>
-            <p class="section-sub">Fast, bilingual (EN/ML) web builds — from Kerala tourism booking portals and live sports tables to zero-upload browser utilities.</p>
-          </div>
-          <a href="../index.html" class="btn btn--secondary">← Back Home</a>
+        <div class="ed-head reveal">
+          <span class="ed-index">Web projects · 19 built · 7 live showcases</span>
+          <h1 class="ed-title">Websites &amp; Browser Tools</h1>
+          <p class="ed-lede">Fast, bilingual (EN/ML) web builds — from Kerala tourism booking portals and live sports tables to zero-upload browser utilities.</p>
+          <a href="../index.html" class="ed-more u-link">← Back Home</a>
         </div>
 
         <div class="filter-bar reveal">
@@ -44,7 +42,7 @@
           </div>
         </div>
 
-        <div class="bento-grid reveal" id="web-grid"></div>
+        <div class="ed-features reveal" id="web-grid"></div>
       </div>
     </section>
   </main>
@@ -67,8 +65,8 @@
         return matchCat && matchQ;
       });
       grid.innerHTML = filtered.length
-        ? filtered.map((s, idx) => `<div class="${idx === 0 && filtered.length % 2 === 1 ? 'col-12' : 'col-6'}">${renderWebCard(s)}</div>`).join('')
-        : `<div class="col-12 bento-card" style="text-align:center; color:var(--ink-muted);">No web projects match "${currentQuery}".</div>`;
+        ? filtered.map((s, idx) => renderWebCard(s, idx)).join('')
+        : `<div class="ed-empty">No web projects match "${currentQuery}".</div>`;
     }
 
     render();
