@@ -43,12 +43,12 @@ function renderChrome() {
   const activeNav = document.body.dataset.nav || 'home';
   const navItems = [
     { id: 'home', label: 'Home', href: resolvePath('index.html') },
-    { id: 'apps', label: 'Apps', href: resolvePath('apps/index.html') },
-    { id: 'websites', label: 'Websites', href: resolvePath('websites/index.html') },
+    { id: 'apps', label: 'Android Apps', href: resolvePath('apps/index.html') },
+    { id: 'websites', label: 'Web Projects', href: resolvePath('websites/index.html') },
     { id: 'articles', label: 'Articles', href: resolvePath('articles/index.html') },
-    { id: 'new', label: "What's New", href: resolvePath('new/index.html') },
-    { id: 'contact', label: 'Contact', href: `${resolvePath('index.html')}#contact` }
+    { id: 'about', label: 'About', href: `${resolvePath('index.html')}#about` }
   ];
+  const contactHref = `${resolvePath('index.html')}#contact`;
 
   const headerMount = document.getElementById('site-header');
   if (headerMount) {
@@ -70,6 +70,7 @@ function renderChrome() {
             <span class="search-trigger-label">Search</span>
             <span class="kbd search-trigger-label">⌘K</span>
           </button>
+          <a class="btn btn--primary btn--sm nav-contact" href="${contactHref}">Contact</a>
           <button type="button" class="icon-btn icon-btn--square" id="theme-toggle" aria-label="Toggle theme"></button>
           <button type="button" class="icon-btn icon-btn--square mobile-menu-btn" id="mobile-menu-toggle" aria-label="Toggle menu" aria-expanded="false">
             ${ICONS.menu}
@@ -80,6 +81,7 @@ function renderChrome() {
         ${navItems.map(item => `
           <a class="nav-link ${activeNav === item.id ? 'is-active' : ''}" href="${item.href}">${item.label}</a>
         `).join('')}
+        <a class="btn btn--primary btn--sm nav-contact" href="${contactHref}">Contact</a>
       </div>
     `;
 
@@ -111,16 +113,24 @@ function renderChrome() {
             <strong>Deepak Deon</strong> · Built in ${PROFILE.location}
           </div>
           <div class="footer-links">
-            <a href="${resolvePath('apps/index.html')}">Apps (10)</a>
-            <a href="${resolvePath('websites/index.html')}">Websites (7)</a>
+            <a href="${resolvePath('index.html')}">Home</a>
+            <a href="${resolvePath('apps/index.html')}">Android Apps</a>
+            <a href="${resolvePath('websites/index.html')}">Web Projects</a>
             <a href="${resolvePath('articles/index.html')}">Articles</a>
             <a href="${resolvePath('new/index.html')}">What's New</a>
             <a href="https://github.com/d30n" target="_blank" rel="noopener">GitHub</a>
             <a href="https://instagram.com/deepak.deon" target="_blank" rel="noopener">Instagram</a>
           </div>
         </div>
+        <div class="footer-bottom">
+          <span>© 2026 Deepak Deon · Kochi, Kerala, India</span>
+          <button type="button" class="to-top" id="back-to-top">Back to top ↑</button>
+        </div>
       </div>
     `;
+    document.getElementById('back-to-top')?.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
   }
 }
 
@@ -158,67 +168,56 @@ export function initReveal() {
   window.addEventListener('hashchange', () => setTimeout(revealInView, 80));
 }
 
-/* ---------- Shared Builders: editorial rows & features ---------- */
+/* ---------- Shared Builders: premium project & website cards ---------- */
 export function renderAppCard(app, idx = 0) {
-  const accentColors = {
-    accent: 'background:var(--accent-soft); color:var(--accent);',
-    violet: 'background:var(--violet-soft); color:var(--violet);',
-    cyan: 'background:var(--cyan-soft); color:var(--cyan);',
-    pink: 'background:var(--pink-soft); color:var(--pink);',
-    slate: 'background:var(--slate-soft); color:var(--slate);',
-  };
-  const num = String(idx + 1).padStart(2, '0');
+  const tags = [...(app.tech || []), ...app.highlights.slice(0, 2)];
   return `
-    <article class="ed-app-row stagger-item" style="--i:${idx}" data-category="${app.category}">
-      <span class="ed-app-row__num">${num}</span>
-      <div class="ed-app-row__id">
-        <div class="app-icon" style="${accentColors[app.accent] || accentColors.accent}">${app.icon ? `<img src="${resolvePath(app.icon)}" alt="${app.name} icon" loading="lazy">` : app.initials}</div>
+    <article class="project-card stagger-item" style="--i:${idx}" data-category="${app.category}">
+      <div class="project-card__head">
+        <div class="project-card__icon">${app.icon ? `<img src="${resolvePath(app.icon)}" alt="${app.name} icon" loading="lazy">` : app.initials}</div>
         <div>
-          <h3 class="ed-app-row__name">${app.name}<span class="ed-app-row__ver">${app.version}</span></h3>
-          <div class="ed-app-row__cat">${app.category}</div>
+          <h3 class="project-card__name">${app.name}<span class="project-card__ver">${app.version}</span></h3>
+          <div class="project-card__cat">${app.category}</div>
         </div>
       </div>
-      <div>
-        <p class="ed-app-row__desc">${app.description}</p>
-        <div class="ed-app-row__tags">
-          ${app.highlights.map(h => `<span class="badge">${h}</span>`).join('')}
-        </div>
+      <p class="project-card__desc">${app.description}</p>
+      <div class="project-card__tags">
+        ${tags.map(t => `<span class="tag">${t}</span>`).join('')}
       </div>
-      <div class="ed-app-row__actions">
-        <a class="ed-app-row__link" href="${app.apk}" target="_blank" rel="noopener">
-          Download APK ${ICONS.arrowUpRight}
+      <div class="project-card__actions">
+        <a class="btn btn--primary btn--sm" href="${app.apk}" target="_blank" rel="noopener">
+          Download APK ${ICONS.download}
         </a>
         ${app.github ? `
-          <a class="ed-app-row__link ed-app-row__link--ghost" href="${app.github}" target="_blank" rel="noopener">
-            GitHub ${ICONS.arrowUpRight}
+          <a class="btn btn--secondary btn--sm" href="${app.github}" target="_blank" rel="noopener">
+            ${ICONS.github} GitHub
           </a>
-        ` : `<span class="badge">Private Repo</span>`}
+        ` : `<span class="tag">Private repo</span>`}
       </div>
     </article>
   `;
 }
 
 export function renderWebCard(site, idx = 0) {
-  const flip = idx % 2 === 1 ? ' ed-feature--flip' : '';
   return `
-    <article class="ed-feature stagger-item${flip}" style="--i:${idx}" data-category="${site.category}">
-      <a class="ed-feature__media" href="${site.url}" target="_blank" rel="noopener" aria-label="${site.name} — visit website">
-        <div class="ed-feature__bar">
-          <span class="browser-dot browser-dot--r"></span>
-          <span class="browser-dot browser-dot--y"></span>
-          <span class="browser-dot browser-dot--g"></span>
-          <span class="ed-feature__url">${site.displayUrl}</span>
-        </div>
+    <article class="site-card stagger-item" style="--i:${idx}" data-category="${site.category}">
+      <div class="site-card__bar">
+        <span class="browser-dot browser-dot--r"></span>
+        <span class="browser-dot browser-dot--y"></span>
+        <span class="browser-dot browser-dot--g"></span>
+        <span class="site-card__url">${site.displayUrl}</span>
+      </div>
+      <a class="site-card__media" href="${site.url}" target="_blank" rel="noopener" aria-label="${site.name} — visit website">
         ${site.preview ? `<img src="${resolvePath(site.preview)}" alt="${site.name} preview" loading="lazy">` : ''}
       </a>
-      <div class="ed-feature__body">
-        <span class="ed-feature__type">${site.type}</span>
-        <h3 class="ed-feature__title">${site.name}</h3>
-        <p class="ed-feature__desc">${site.description}</p>
-        <div class="ed-feature__tags">
-          ${site.tags.map(t => `<span class="badge">${t}</span>`).join('')}
+      <div class="site-card__body">
+        <span class="site-card__type">${site.type}</span>
+        <h3 class="site-card__title">${site.name}</h3>
+        <p class="site-card__desc">${site.description}</p>
+        <div class="site-card__tags">
+          ${site.tags.map(t => `<span class="tag">${t}</span>`).join('')}
         </div>
-        <div class="ed-feature__cta">
+        <div class="site-card__cta">
           <a class="btn btn--primary btn--sm" href="${site.url}" target="_blank" rel="noopener">
             Visit Website ${ICONS.arrowUpRight}
           </a>

@@ -28,6 +28,7 @@ export const APPS = [
     name: "DEONISM",
     version: "v1.8v7",
     category: "Social & Media",
+    tech: ["Android", "Kotlin"],
     short: "First Malayalam WhatsApp sticker pack app",
     description: "Launched in Nov 2018 with RedLizard and crossed 1 lakh+ downloads. Features 46 curated sticker packs and 1,186 Malayalam stickers.",
     highlights: ["1 Lakh+ Downloads", "46 Packs · 1,186 Stickers", "2018 Pioneer"],
@@ -43,6 +44,7 @@ export const APPS = [
     name: "Tap Expense",
     version: "v1.0",
     category: "Finance",
+    tech: ["Android", "Google Sheets API"],
     short: "Double-tap back of phone to log expenses to Google Sheets",
     description: "Trigger a floating quick-expense form by double-tapping the back of your phone. Entries save directly into monthly tabs of your own Google Sheet — zero ads.",
     highlights: ["Back-Tap Gesture", "Google Sheets Sync", "Ad-Free"],
@@ -58,6 +60,7 @@ export const APPS = [
     name: "Group Xpense",
     version: "v1.0.3",
     category: "Finance",
+    tech: ["Android", "Google Sheets API"],
     short: "100% offline group trip & roommate bill splitter",
     description: "Split expenses effortlessly on trips, in hostels, or at events. Supports custom currencies, equal or custom splits, and an instant settle-up list with no account needed.",
     highlights: ["100% Offline", "Custom Splits", "No Account Needed"],
@@ -73,6 +76,7 @@ export const APPS = [
     name: "BorrowTrack",
     version: "v1.3.6",
     category: "Finance",
+    tech: ["Android", "SQLite"],
     short: "Offline IOU tracker for lent (കൊടുത്തത്) & borrowed (വാങ്ങിയത്)",
     description: "Track lent and borrowed money completely offline with dedicated home-screen widgets, partial repayment logs, due-date reminders, and full history.",
     highlights: ["Home Widgets", "Malayalam Support", "Due Reminders"],
@@ -88,6 +92,7 @@ export const APPS = [
     name: "PdfToWord",
     version: "v1.0.25",
     category: "Utilities",
+    tech: ["Android", "Apache POI"],
     short: "Local Malayalam PDF to .docx converter",
     description: "Converts text-based Malayalam PDFs into editable Word (.docx) documents locally on device, preserving line spacing and applying clean Malayalam fonts automatically.",
     highlights: ["Malayalam Fonts", "On-Device Local", "Preserves Spacing"],
@@ -103,6 +108,7 @@ export const APPS = [
     name: "InstaW Live",
     version: "v1.2.4",
     category: "Widgets",
+    tech: ["Android", "Instagram API"],
     short: "Live Instagram follower counter home-screen widget",
     description: "Clean home-screen widget showing your live Instagram follower count with ~15-minute auto-refresh, tap-to-refresh, light/dark system theme, and weekly growth pill.",
     highlights: ["Auto-Refresh Widget", "Weekly Growth Pill", "Light & Dark"],
@@ -118,6 +124,7 @@ export const APPS = [
     name: "YoutuW Live",
     version: "v1.0.3",
     category: "Widgets",
+    tech: ["Android", "YouTube Data API v3"],
     short: "Live YouTube subscriber tracker & milestone widget",
     description: "Powered by YouTube Data API v3 with an in-app 1-minute live counter, daily gain/loss tracking, milestone progress bar, and auto-refreshing home widget.",
     highlights: ["Data API v3", "Milestone Bar", "1-Min In-App"],
@@ -133,6 +140,7 @@ export const APPS = [
     name: "ChopLight",
     version: "v1.0.3",
     category: "Utilities",
+    tech: ["Android", "Camera2 API"],
     short: "Moto-style chop gesture flashlight toggle",
     description: "Toggle your phone's flashlight with a single or double chop gesture. Features accelerometer tuning, sensitivity slider, screen-off listening, and live motion meter.",
     highlights: ["Chop Gesture", "Screen-Off Mode", "Live Motion Meter"],
@@ -148,6 +156,7 @@ export const APPS = [
     name: "DNS Toggle",
     version: "v1.3.6",
     category: "Utilities",
+    tech: ["Android", "Android 9+ API"],
     short: "One-tap Private DNS ON/OFF tile & widgets",
     description: "Switch Private DNS with a single tap via square/round home widgets or Quick Settings tile. Supports custom hostnames plus AdGuard, Cloudflare, Google, and Quad9 presets.",
     highlights: ["Quick Settings Tile", "AdGuard & Cloudflare", "1-Tap Toggle"],
@@ -163,6 +172,7 @@ export const APPS = [
     name: "MollywoodSearchApp",
     version: "v2.3.2",
     category: "Social & Media",
+    tech: ["Android", "TDLib", "Telegram API"],
     short: "Search, stream & download from @MollywoodSearchBot",
     description: "Dedicated Telegram client for browsing, streaming, and downloading Malayalam movies via @MollywoodSearchBot with phone/OTP/2FA login and pause/resume downloads.",
     highlights: ["Stream & Download", "Pause / Resume", "Notifications"],
@@ -188,9 +198,6 @@ export const WEBSITES = [
     displayUrl: "palaikari.deepakdeon.in",
     preview: "assets/img/shots/palaikari.jpg",
     featured: true,
-    previewTheme: "linear-gradient(135deg, #131824 0%, #0F1115 100%)",
-    previewAccent: "#38bdf8",
-    previewHeadline: "പാലായ്ക്കരി ഫിഷ് ഫാം"
   },
   {
     id: "followcheck",
@@ -204,9 +211,6 @@ export const WEBSITES = [
     displayUrl: "followcheck.deepakdeon.in",
     preview: "assets/img/shots/instagram-follow-back-checker.jpg",
     featured: true,
-    previewTheme: "linear-gradient(135deg, #131824 0%, #0F1115 100%)",
-    previewAccent: "#ff7ad9",
-    previewHeadline: "Who doesn't follow you back?"
   },
   {
     id: "ejtt",
@@ -220,9 +224,6 @@ export const WEBSITES = [
     displayUrl: "ejtt.deepakdeon.in",
     preview: "assets/img/shots/ejtt-groups.jpg",
     featured: true,
-    previewTheme: "linear-gradient(135deg, #131824 0%, #0F1115 100%)",
-    previewAccent: "#60A5FA",
-    previewHeadline: "Group A · Live Standings"
   },
   {
     id: "pdftools",
@@ -236,9 +237,6 @@ export const WEBSITES = [
     displayUrl: "pdftools.deepakdeon.in",
     preview: "assets/img/shots/pdf-editor.jpg",
     featured: false,
-    previewTheme: "linear-gradient(135deg, #131824 0%, #0F1115 100%)",
-    previewAccent: "#60A5FA",
-    previewHeadline: "Client-side PDF Studio"
   },
   {
     id: "phototools",
@@ -252,9 +250,6 @@ export const WEBSITES = [
     displayUrl: "phototools.deepakdeon.in",
     preview: "assets/img/shots/image-compressor.jpg",
     featured: false,
-    previewTheme: "linear-gradient(135deg, #131824 0%, #0F1115 100%)",
-    previewAccent: "#8b7bff",
-    previewHeadline: "JPG · PNG · WebP Optimizer"
   },
   {
     id: "oldbridge",
@@ -268,9 +263,6 @@ export const WEBSITES = [
     displayUrl: "oldbridgecafe.deepakdeon.in",
     preview: "assets/img/shots/old-bridge-cafe.jpg",
     featured: false,
-    previewTheme: "linear-gradient(135deg, #131824 0%, #0F1115 100%)",
-    previewAccent: "#60A5FA",
-    previewHeadline: "Old Bridge Cafe · Menu"
   },
   {
     id: "deondeals",
@@ -284,9 +276,6 @@ export const WEBSITES = [
     displayUrl: "deondeals.deepakdeon.in",
     preview: "assets/img/shots/deons-deals.jpg",
     featured: false,
-    previewTheme: "linear-gradient(135deg, #131824 0%, #0F1115 100%)",
-    previewAccent: "#ff7ad9",
-    previewHeadline: "Daily Deals & Bank Strips"
   }
 ];
 
@@ -1321,7 +1310,7 @@ export const ARTICLE_CATEGORIES = [
     id: "reels",
     name: "Read my Reels",
     count: "57 articles",
-    reads: "Quick written guides",
+    reads: "84 reels",
     accent: "pink",
     description: "Short, readable companions to my Instagram Reels — links, steps, and app references in one place.",
     articles: [
@@ -2419,9 +2408,11 @@ export const SOCIALS = [
 ];
 
 export const CONTACTS = [
-  { title: "WhatsApp", sub: "Quick chat for projects & collabs", action: "Message", url: "https://wa.me/919995376638?text=Hi%20Deon" },
+  { title: "Instagram", sub: "@deepak.deon · tech reels & updates", action: "Follow", url: "https://instagram.com/deepak.deon" },
   { title: "Telegram", sub: "Direct DM at @Deonnn", action: "Open TG", url: "https://t.me/Deonnn?text=Hi%20Deon" },
   { title: "Email", sub: "deepakdeon@yahoo.com", action: "Send Mail", url: "mailto:deepakdeon@yahoo.com" },
+  { title: "GitHub", sub: "@D30N · open-source apps & websites", action: "Visit", url: "https://github.com/d30n" },
+  { title: "WhatsApp", sub: "Quick chat for projects & collabs", action: "Message", url: "https://wa.me/919995376638?text=Hi%20Deon" },
   { title: "Anonymous Message", sub: "Drop feedback, questions, or ideas", action: "Open Form", url: "https://forms.gle/ByYMNTRxcHeC2mDz5" },
   { title: "Buy me a coffee", sub: "Your tips keep everything free", action: "Support", url: "#", coffee: true }
 ];

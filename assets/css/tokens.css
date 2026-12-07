@@ -1,44 +1,45 @@
 /* ==========================================================================
    DEON. Design System Tokens
-   Slate Blue Dark — minimal, single blue accent, zero yellow.
+   Midnight Blue — premium dark, single #2878FF accent, zero yellow.
    Dark-first with crisp light-mode parity.
    ========================================================================== */
 
 :root {
   /* Core Surfaces */
-  --bg: #0F1115;
-  --bg-elevated: #171A21;
-  --surface: #171A21;
-  --surface-hover: #1D212B;
-  --surface-glass: rgba(15, 17, 21, 0.78);
+  --bg: #080B12;
+  --bg-elevated: #0E1420;
+  --surface: #111827;
+  --surface-hover: #16233A;
+  --surface-glass: rgba(8, 11, 18, 0.8);
 
-  /* Borders */
+  /* Borders — subtle white transparency */
   --border: rgba(255, 255, 255, 0.08);
   --border-strong: rgba(255, 255, 255, 0.16);
 
   /* Typography */
-  --ink: #F1F5F9;
-  --ink-muted: #94A3B8;
-  --ink-dim: #64748B;
+  --ink: #F8FAFC;
+  --ink-muted: #AAB4C5;
+  --ink-dim: #7C8AA0;
 
-  /* Brand Accent — single soft blue */
-  --accent: #60A5FA;
-  --accent-ink: #0B1220;
-  --accent-soft: rgba(96, 165, 250, 0.12);
+  /* Brand Accent — single midnight blue */
+  --accent: #2878FF;
+  --accent-ink: #FFFFFF;
+  --accent-soft: rgba(40, 120, 255, 0.12);
+  --accent-hover: #4A8DFF;
 
   /* Neutral category tone */
-  --slate: #94A3B8;
-  --slate-soft: rgba(148, 163, 184, 0.14);
+  --slate: #AAB4C5;
+  --slate-soft: rgba(170, 180, 197, 0.14);
 
-  /* Category Accents */
-  --violet: #8b7bff;
-  --violet-soft: rgba(139, 123, 255, 0.14);
+  /* Category Accents (used sparingly, never yellow) */
+  --violet: #818CF8;
+  --violet-soft: rgba(129, 140, 248, 0.14);
 
-  --cyan: #38bdf8;
+  --cyan: #38BDF8;
   --cyan-soft: rgba(56, 189, 248, 0.14);
 
-  --pink: #ff7ad9;
-  --pink-soft: rgba(255, 122, 217, 0.14);
+  --pink: #F472B6;
+  --pink-soft: rgba(244, 114, 182, 0.14);
 
   /* Font Families */
   --font-display: 'Archivo', 'Noto Sans Malayalam', system-ui, sans-serif;
@@ -52,9 +53,9 @@
   --radius-xl: 30px;
   --radius-pill: 999px;
 
-  /* Shadows & Glows — softened for a minimal feel */
-  --shadow-card: 0 8px 24px -12px rgba(0, 0, 0, 0.5);
-  --shadow-float: 0 16px 40px -16px rgba(0, 0, 0, 0.6);
+  /* Shadows & Glows */
+  --shadow-card: 0 10px 30px -12px rgba(0, 0, 0, 0.6);
+  --shadow-float: 0 20px 48px -16px rgba(0, 0, 0, 0.65);
 
   /* Layout */
   --max-w: 1240px;
@@ -73,31 +74,32 @@
   --bg-elevated: #ffffff;
   --surface: #ffffff;
   --surface-hover: #F1F5F9;
-  --surface-glass: rgba(248, 250, 252, 0.84);
+  --surface-glass: rgba(248, 250, 252, 0.85);
 
-  --border: rgba(15, 23, 42, 0.09);
-  --border-strong: rgba(15, 23, 42, 0.18);
+  --border: rgba(8, 11, 18, 0.09);
+  --border-strong: rgba(8, 11, 18, 0.18);
 
-  --ink: #0F172A;
+  --ink: #0B1220;
   --ink-muted: #475569;
   --ink-dim: #94A3B8;
 
-  --accent: #2563EB;
+  --accent: #1D64F2;
   --accent-ink: #ffffff;
-  --accent-soft: rgba(37, 99, 235, 0.10);
+  --accent-soft: rgba(29, 100, 242, 0.10);
+  --accent-hover: #2878FF;
 
   --slate: #64748B;
   --slate-soft: rgba(100, 116, 139, 0.12);
 
-  --violet: #5b45e0;
-  --violet-soft: rgba(91, 69, 224, 0.1);
+  --violet: #5B54D6;
+  --violet-soft: rgba(91, 84, 214, 0.1);
 
-  --cyan: #0284c7;
+  --cyan: #0284C7;
   --cyan-soft: rgba(2, 132, 199, 0.1);
 
-  --pink: #c026d3;
-  --pink-soft: rgba(192, 38, 211, 0.1);
+  --pink: #DB2777;
+  --pink-soft: rgba(219, 39, 119, 0.1);
 
-  --shadow-card: 0 8px 24px -12px rgba(15, 23, 42, 0.08);
-  --shadow-float: 0 16px 40px -16px rgba(15, 23, 42, 0.12);
+  --shadow-card: 0 10px 30px -12px rgba(8, 11, 18, 0.10);
+  --shadow-float: 0 20px 48px -16px rgba(8, 11, 18, 0.14);
 }
