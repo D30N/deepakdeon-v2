@@ -198,7 +198,6 @@ export const WEBSITES = [
     displayUrl: "palaikari.deepakdeon.in",
     preview: "assets/img/shots/palaikari.jpg",
     featured: true,
-    previewHeadline: "പാലായ്ക്കരി ഫിഷ് ഫാം"
   },
   {
     id: "followcheck",
@@ -212,7 +211,6 @@ export const WEBSITES = [
     displayUrl: "followcheck.deepakdeon.in",
     preview: "assets/img/shots/instagram-follow-back-checker.jpg",
     featured: true,
-    previewHeadline: "Who doesn't follow you back?"
   },
   {
     id: "ejtt",
@@ -226,7 +224,6 @@ export const WEBSITES = [
     displayUrl: "ejtt.deepakdeon.in",
     preview: "assets/img/shots/ejtt-groups.jpg",
     featured: true,
-    previewHeadline: "Group A · Live Standings"
   },
   {
     id: "pdftools",
@@ -240,7 +237,6 @@ export const WEBSITES = [
     displayUrl: "pdftools.deepakdeon.in",
     preview: "assets/img/shots/pdf-editor.jpg",
     featured: false,
-    previewHeadline: "Client-side PDF Studio"
   },
   {
     id: "phototools",
@@ -254,7 +250,6 @@ export const WEBSITES = [
     displayUrl: "phototools.deepakdeon.in",
     preview: "assets/img/shots/image-compressor.jpg",
     featured: false,
-    previewHeadline: "JPG · PNG · WebP Optimizer"
   },
   {
     id: "oldbridge",
@@ -268,7 +263,6 @@ export const WEBSITES = [
     displayUrl: "oldbridgecafe.deepakdeon.in",
     preview: "assets/img/shots/old-bridge-cafe.jpg",
     featured: false,
-    previewHeadline: "Old Bridge Cafe · Menu"
   },
   {
     id: "deondeals",
@@ -282,7 +276,6 @@ export const WEBSITES = [
     displayUrl: "deondeals.deepakdeon.in",
     preview: "assets/img/shots/deons-deals.jpg",
     featured: false,
-    previewHeadline: "Daily Deals & Bank Strips"
   }
 ];
 
