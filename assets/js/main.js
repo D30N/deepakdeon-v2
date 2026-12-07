@@ -1,0 +1,319 @@
+import { PROFILE, APPS, WEBSITES, REELS, ARTICLE_CATEGORIES } from './data.js';
+
+/**
+ * Resolve path relative to current page root depth via <body data-root="." | "..">
+ */
+export function resolvePath(subpath) {
+  const root = document.body.dataset.root || '.';
+  if (/^https?:|^mailto:|^#/.test(subpath)) return subpath;
+  const clean = subpath.replace(/^\/+/, '');
+  return root === '.' ? `./${clean}` : `${root}/${clean}`;
+}
+
+const ICONS = {
+  sun: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>`,
+  moon: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>`,
+  search: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>`,
+  menu: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>`,
+  arrowUpRight: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>`,
+  download: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>`,
+  github: `<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/></svg>`
+};
+
+export { ICONS };
+
+/* ---------- Theme Persistence ---------- */
+function applyTheme(theme) {
+  document.documentElement.setAttribute('data-theme', theme);
+  localStorage.setItem('deon_theme', theme);
+  const btn = document.getElementById('theme-toggle');
+  if (btn) {
+    btn.innerHTML = theme === 'light' ? ICONS.moon : ICONS.sun;
+    btn.setAttribute('aria-label', theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode');
+  }
+}
+
+function initTheme() {
+  const saved = localStorage.getItem('deon_theme') || 'dark';
+  applyTheme(saved);
+}
+
+/* ---------- Navbar & Footer Injection ---------- */
+function renderChrome() {
+  const activeNav = document.body.dataset.nav || 'home';
+  const navItems = [
+    { id: 'home', label: 'Home', href: resolvePath('index.html') },
+    { id: 'apps', label: 'Apps', href: resolvePath('apps/index.html') },
+    { id: 'websites', label: 'Websites', href: resolvePath('websites/index.html') },
+    { id: 'articles', label: 'Articles', href: resolvePath('articles/index.html') },
+    { id: 'new', label: "What's New", href: resolvePath('new/index.html') },
+    { id: 'contact', label: 'Contact', href: `${resolvePath('index.html')}#contact` }
+  ];
+
+  const headerMount = document.getElementById('site-header');
+  if (headerMount) {
+    headerMount.className = 'site-header';
+    headerMount.innerHTML = `
+      <div class="container nav-inner">
+        <a href="${resolvePath('index.html')}" class="brand" aria-label="Deepak Deon Home">
+          <span>DEON<span class="brand__dot">.</span></span>
+          <span class="brand__badge">Kochi, IN</span>
+        </a>
+        <nav class="nav-links" aria-label="Primary navigation">
+          ${navItems.map(item => `
+            <a class="nav-link ${activeNav === item.id ? 'is-active' : ''}" href="${item.href}">${item.label}</a>
+          `).join('')}
+        </nav>
+        <div class="nav-actions">
+          <button type="button" class="icon-btn" id="open-search" aria-label="Search apps, websites, reels and articles">
+            ${ICONS.search}
+            <span class="search-trigger-label">Search</span>
+            <span class="kbd search-trigger-label">⌘K</span>
+          </button>
+          <button type="button" class="icon-btn icon-btn--square" id="theme-toggle" aria-label="Toggle theme"></button>
+          <button type="button" class="icon-btn icon-btn--square mobile-menu-btn" id="mobile-menu-toggle" aria-label="Toggle menu" aria-expanded="false">
+            ${ICONS.menu}
+          </button>
+        </div>
+      </div>
+      <div class="mobile-drawer" id="mobile-drawer">
+        ${navItems.map(item => `
+          <a class="nav-link ${activeNav === item.id ? 'is-active' : ''}" href="${item.href}">${item.label}</a>
+        `).join('')}
+      </div>
+    `;
+
+    document.getElementById('theme-toggle')?.addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme') || 'dark';
+      applyTheme(current === 'dark' ? 'light' : 'dark');
+    });
+
+    const menuBtn = document.getElementById('mobile-menu-toggle');
+    const drawer = document.getElementById('mobile-drawer');
+    menuBtn?.addEventListener('click', () => {
+      const open = drawer.classList.toggle('is-open');
+      menuBtn.setAttribute('aria-expanded', String(open));
+    });
+    drawer?.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      drawer.classList.remove('is-open');
+      menuBtn?.setAttribute('aria-expanded', 'false');
+    }));
+  }
+
+  const footerMount = document.getElementById('site-footer');
+  if (footerMount) {
+    footerMount.className = 'site-footer';
+    footerMount.innerHTML = `
+      <div class="container footer-inner">
+        <div>
+          <strong>DEON<span style="color:var(--lime)">.</span></strong> · Built by ${PROFILE.name} in ${PROFILE.location}
+        </div>
+        <div class="footer-links">
+          <a href="${resolvePath('apps/index.html')}">Apps (10)</a>
+          <a href="${resolvePath('websites/index.html')}">Websites (7)</a>
+          <a href="${resolvePath('articles/index.html')}">Articles</a>
+          <a href="${resolvePath('new/index.html')}">What's New</a>
+          <a href="https://github.com/d30n" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://instagram.com/deepak.deon" target="_blank" rel="noopener">Instagram</a>
+        </div>
+      </div>
+    `;
+  }
+}
+
+/* ---------- Safe Scroll Reveal ---------- */
+export function initReveal() {
+  const els = Array.from(document.querySelectorAll('.reveal'));
+  if (!els.length) return;
+
+  const revealInView = () => {
+    const vh = window.innerHeight || 800;
+    els.forEach(el => {
+      if (el.classList.contains('is-visible')) return;
+      const rect = el.getBoundingClientRect();
+      // Reveal anything already in view OR scrolled past above the viewport
+      if (rect.top <= vh * 1.08) {
+        el.classList.add('is-visible');
+      }
+    });
+  };
+
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.05, rootMargin: '0px 0px 80px 0px' });
+    els.forEach(el => io.observe(el));
+  }
+
+  revealInView();
+  window.addEventListener('scroll', revealInView, { passive: true });
+  window.addEventListener('hashchange', () => setTimeout(revealInView, 80));
+}
+
+/* ---------- Shared Card Builders ---------- */
+export function renderAppCard(app) {
+  const accentColors = {
+    lime: 'background:var(--lime-soft); color:var(--lime);',
+    violet: 'background:var(--violet-soft); color:var(--violet);',
+    cyan: 'background:var(--cyan-soft); color:var(--cyan);',
+    pink: 'background:var(--pink-soft); color:var(--pink);',
+    amber: 'background:var(--amber-soft); color:var(--amber);'
+  };
+  return `
+    <article class="app-card" data-category="${app.category}">
+      <div>
+        <div class="app-card__head">
+          <div class="app-card__id">
+            <div class="app-icon" style="${accentColors[app.accent] || accentColors.lime}">${app.initials}</div>
+            <div>
+              <h3 class="app-card__title">${app.name}</h3>
+              <div class="app-card__cat">${app.category}</div>
+            </div>
+          </div>
+          <span class="badge badge--${app.accent}">${app.version}</span>
+        </div>
+        <p class="app-card__desc" style="margin-top:14px">${app.description}</p>
+        <div class="chips" style="margin-top:12px">
+          ${app.highlights.map(h => `<span class="badge">${h}</span>`).join('')}
+        </div>
+      </div>
+      <div class="app-card__actions">
+        <a class="btn btn--primary btn--sm" href="${app.apk}" target="_blank" rel="noopener">
+          ${ICONS.download} APK
+        </a>
+        ${app.github ? `
+          <a class="btn btn--secondary btn--sm" href="${app.github}" target="_blank" rel="noopener">
+            ${ICONS.github} GitHub
+          </a>
+        ` : `<span class="badge">Private Repo</span>`}
+      </div>
+    </article>
+  `;
+}
+
+export function renderWebCard(site) {
+  return `
+    <article class="web-card" data-category="${site.category}">
+      <div class="browser-frame">
+        <div class="browser-frame__bar">
+          <span class="browser-dot browser-dot--r"></span>
+          <span class="browser-dot browser-dot--y"></span>
+          <span class="browser-dot browser-dot--g"></span>
+          <span class="browser-frame__url">${site.displayUrl}</span>
+        </div>
+        <div class="browser-preview" style="background:${site.previewTheme}">
+          <span class="badge" style="width:fit-content; border-color:rgba(255,255,255,0.16); color:${site.previewAccent}">${site.type}</span>
+          <div>
+            <div style="font-family:var(--font-display); font-weight:800; font-size:1.15rem; color:#f3f1ec; line-height:1.2;">${site.previewHeadline}</div>
+            <div style="font-size:0.78rem; color:rgba(243,241,236,0.72); margin-top:4px;">${site.short}</div>
+          </div>
+        </div>
+      </div>
+      <div class="web-card__body">
+        <div>
+          <h3 class="app-card__title">${site.name}</h3>
+          <p class="app-card__desc" style="margin-top:8px">${site.description}</p>
+          <div class="chips" style="margin-top:12px">
+            ${site.tags.map(t => `<span class="badge">${t}</span>`).join('')}
+          </div>
+        </div>
+        <div class="app-card__actions">
+          <a class="btn btn--primary btn--sm" href="${site.url}" target="_blank" rel="noopener">
+            Visit Website ${ICONS.arrowUpRight}
+          </a>
+        </div>
+      </div>
+    </article>
+  `;
+}
+
+/* ---------- Global Command Search Modal (⌘K) ---------- */
+function initGlobalSearch() {
+  const modal = document.createElement('div');
+  modal.className = 'modal-backdrop';
+  modal.id = 'search-modal';
+  modal.innerHTML = `
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-label="Search site">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px;">
+        <span class="eyebrow" style="margin:0">// quick jump · apps, websites, reels & articles</span>
+        <button type="button" class="btn btn--secondary btn--sm" id="close-search">Esc</button>
+      </div>
+      <div class="inline-search" style="max-width:none;">
+        <span class="inline-search__icon">${ICONS.search}</span>
+        <input type="search" id="global-search-input" placeholder="Search Tap Expense, Palaikari, Suno AI, Telegram..." autocomplete="off">
+      </div>
+      <div class="search-results" id="global-search-results"></div>
+    </div>
+  `;
+  document.body.appendChild(modal);
+
+  const index = [
+    ...APPS.map(a => ({ type: 'App', badge: 'lime', title: `${a.name} (${a.version})`, sub: a.short, href: resolvePath('apps/index.html') })),
+    ...WEBSITES.map(w => ({ type: 'Website', badge: 'violet', title: w.name, sub: w.short, href: w.url, external: true })),
+    ...REELS.map(r => ({ type: 'Reel', badge: 'pink', title: r.title, sub: `${r.likes} likes · ${r.tag}`, href: r.url, external: true })),
+    ...ARTICLE_CATEGORIES.flatMap(cat => cat.articles.map(art => ({
+      type: cat.name,
+      badge: cat.accent,
+      title: art.title,
+      sub: art.excerpt,
+      href: resolvePath(`articles/index.html#${cat.id}`)
+    })))
+  ];
+
+  const input = document.getElementById('global-search-input');
+  const resultsEl = document.getElementById('global-search-results');
+
+  function renderResults(q) {
+    const query = q.trim().toLowerCase();
+    const matches = query
+      ? index.filter(item => `${item.title} ${item.sub} ${item.type}`.toLowerCase().includes(query)).slice(0, 10)
+      : index.slice(0, 7);
+
+    resultsEl.innerHTML = matches.length
+      ? matches.map(m => `
+          <a class="search-item" href="${m.href}" ${m.external ? 'target="_blank" rel="noopener"' : ''}>
+            <div style="min-width:0">
+              <div style="font-weight:600; font-size:0.94rem;">${m.title}</div>
+              <div style="font-size:0.8rem; color:var(--ink-muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${m.sub}</div>
+            </div>
+            <span class="badge badge--${m.badge}">${m.type}</span>
+          </a>
+        `).join('')
+      : `<div style="padding:20px; text-align:center; color:var(--ink-muted);">No matches found for "${q}".</div>`;
+  }
+
+  const openModal = () => {
+    modal.classList.add('is-open');
+    renderResults(input.value);
+    setTimeout(() => input.focus(), 40);
+  };
+  const closeModal = () => modal.classList.remove('is-open');
+
+  document.getElementById('open-search')?.addEventListener('click', openModal);
+  document.getElementById('close-search')?.addEventListener('click', closeModal);
+  modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+  input.addEventListener('input', () => renderResults(input.value));
+
+  document.addEventListener('keydown', (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      modal.classList.contains('is-open') ? closeModal() : openModal();
+    } else if (e.key === 'Escape' && modal.classList.contains('is-open')) {
+      closeModal();
+    }
+  });
+}
+
+/* ---------- Boot ---------- */
+initTheme();
+document.addEventListener('DOMContentLoaded', () => {
+  renderChrome();
+  applyTheme(localStorage.getItem('deon_theme') || 'dark');
+  initGlobalSearch();
+  initReveal();
+});

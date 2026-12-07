@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Android Apps — Deepak Deon (DEON.)</title>
+  <meta name="description" content="10 public Android apps built by Deepak Deon — offline finance trackers, live widgets, Malayalam utilities, and open-source APKs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Malayalam:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/global.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+</head>
+<body data-root=".." data-nav="apps">
+  <header id="site-header"></header>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">// android · 17 built · 10 public releases</span>
+            <h1 class="section-title">My Android Apps</h1>
+            <p class="section-sub">Ad-free, privacy-respecting Android apps and home-screen widgets — downloadable directly via APK and mostly open-source on GitHub.</p>
+          </div>
+          <a href="../index.html" class="btn btn--secondary">← Back Home</a>
+        </div>
+
+        <div class="filter-bar reveal">
+          <div class="chips" id="app-filters" role="tablist" aria-label="Filter apps by category">
+            <button class="chip is-active" data-filter="All">All (10)</button>
+            <button class="chip" data-filter="Finance">Finance</button>
+            <button class="chip" data-filter="Widgets">Widgets</button>
+            <button class="chip" data-filter="Utilities">Utilities</button>
+            <button class="chip" data-filter="Social & Media">Social &amp; Media</button>
+          </div>
+          <div class="inline-search">
+            <span class="inline-search__icon">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            </span>
+            <input type="search" id="app-search" placeholder="Search apps (e.g., widget, PDF, DNS)...">
+          </div>
+        </div>
+
+        <div class="bento-grid reveal" id="apps-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script type="module">
+    import { APPS } from '../assets/js/data.js';
+    import { renderAppCard } from '../assets/js/main.js';
+
+    const grid = document.getElementById('apps-grid');
+    let currentCat = 'All';
+    let currentQuery = '';
+
+    function render() {
+      const q = currentQuery.trim().toLowerCase();
+      const filtered = APPS.filter(app => {
+        const matchCat = currentCat === 'All' || app.category === currentCat;
+        const matchQ = !q || `${app.name} ${app.short} ${app.description} ${app.highlights.join(' ')}`.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+      grid.innerHTML = filtered.length
+        ? filtered.map(a => `<div class="col-6">${renderAppCard(a)}</div>`).join('')
+        : `<div class="col-12 bento-card" style="text-align:center; color:var(--ink-muted);">No apps match "${currentQuery}".</div>`;
+    }
+
+    render();
+    document.getElementById('app-filters').addEventListener('click', (e) => {
+      const btn = e.target.closest('.chip');
+      if (!btn) return;
+      document.querySelectorAll('#app-filters .chip').forEach(c => c.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      currentCat = btn.dataset.filter;
+      render();
+    });
+    document.getElementById('app-search').addEventListener('input', (e) => {
+      currentQuery = e.target.value;
+      render();
+    });
+  </script>
+  <script type="module" src="../assets/js/main.js"></script>
+</body>
+</html>

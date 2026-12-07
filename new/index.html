@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>What's New — Deepak Deon (DEON.)</title>
+  <meta name="description" content="Latest app releases, web tools, smartphone picks, articles, and reels from Deepak Deon.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Malayalam:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/global.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+</head>
+<body data-root=".." data-nav="new">
+  <header id="site-header"></header>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">// changelog &amp; recent drops</span>
+            <h1 class="section-title">What's New</h1>
+            <p class="section-sub">Freshly shipped web tools, APK updates, curated smartphone picks, and latest Malayalam tech posts.</p>
+          </div>
+          <a href="../index.html" class="btn btn--secondary">← Back Home</a>
+        </div>
+
+        <div class="bento-grid reveal" id="whats-new-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script type="module">
+    import { WHATS_NEW } from '../assets/js/data.js';
+    import { ICONS } from '../assets/js/main.js';
+
+    document.getElementById('whats-new-grid').innerHTML = WHATS_NEW.map((item, idx) => {
+      const href = item.href.startsWith('/') ? `..${item.href}index.html` : item.href;
+      const ext = item.href.startsWith('http');
+      return `
+        <article class="bento-card ${idx === 0 ? 'col-12 bento-card--featured' : 'col-6'}">
+          <div>
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:14px;">
+              <span class="badge badge--${item.accent}">${item.tag}</span>
+              <span style="font-family:var(--font-mono); font-size:0.78rem; color:var(--ink-dim);">${item.date}</span>
+            </div>
+            <h2 class="app-card__title" style="font-size:1.35rem;">${item.title}</h2>
+            <p class="app-card__desc" style="margin-top:10px;">${item.summary}</p>
+          </div>
+          <div>
+            <a class="btn btn--primary btn--sm" href="${href}" ${ext ? 'target="_blank" rel="noopener"' : ''}>
+              ${item.ctaLabel} ${ICONS.arrowUpRight}
+            </a>
+          </div>
+        </article>
+      `;
+    }).join('');
+  </script>
+  <script type="module" src="../assets/js/main.js"></script>
+</body>
+</html>

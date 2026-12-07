@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Articles &amp; Memories — Deepak Deon (DEON.)</title>
+  <meta name="description" content="Malayalam & English tech guides, Telegram deep-dives, Reel breakdowns, and personal stories by Deepak Deon.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Malayalam:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/global.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+</head>
+<body data-root=".." data-nav="articles">
+  <header id="site-header"></header>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow eyebrow--cyan">// writing · 273+ articles &amp; stories · 380K+ reads</span>
+            <h1 class="section-title">Articles &amp; Memories</h1>
+            <p class="section-sub">Filter by topic, search in English or Malayalam, or open a quick preview with adjustable reading size.</p>
+          </div>
+          <a href="../index.html" class="btn btn--secondary">← Back Home</a>
+        </div>
+
+        <div class="bento-grid reveal" id="cat-summary" style="margin-bottom:28px;"></div>
+
+        <div class="filter-bar reveal">
+          <div class="chips" id="article-filters" role="tablist" aria-label="Filter articles by category">
+            <button class="chip is-active" data-cat="all">All Categories</button>
+            <button class="chip" data-cat="android">Android / Tech</button>
+            <button class="chip" data-cat="telegram">Telegram</button>
+            <button class="chip" data-cat="reels">Read my Reels</button>
+            <button class="chip" data-cat="memories">Memories</button>
+          </div>
+          <div class="inline-search">
+            <span class="inline-search__icon">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            </span>
+            <input type="search" id="article-search" placeholder="Search articles, Custom Rom, Telegram...">
+          </div>
+        </div>
+
+        <div class="article-list reveal" id="article-list"></div>
+
+        <div class="bento-card reveal" style="margin-top:28px; text-align:center;">
+          <div style="font-family:var(--font-mono); font-size:0.85rem; color:var(--lime);">"എനിക്ക് എഴുതാൻ അല്ലേ അറിയൂ, വായിക്കാൻ അറിയില്ലല്ലോ.."</div>
+          <p class="app-card__desc">Full archive of 189+ categorized posts is hosted across <a href="https://deepakdeon.in/android/" target="_blank" rel="noopener" style="text-decoration:underline;">/android/</a>, <a href="https://deepakdeon.in/telegram/" target="_blank" rel="noopener" style="text-decoration:underline;">/telegram/</a>, <a href="https://deepakdeon.in/reels/" target="_blank" rel="noopener" style="text-decoration:underline;">/reels/</a>, and <a href="https://deepakdeon.in/memories/" target="_blank" rel="noopener" style="text-decoration:underline;">/memories/</a>.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Quick Reader Preview Modal with A- / A+ controls -->
+  <div class="modal-backdrop" id="reader-modal">
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="reader-title">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
+        <span class="badge" id="reader-meta"></span>
+        <div style="display:flex; align-items:center; gap:6px;">
+          <button type="button" class="btn btn--secondary btn--sm" id="font-dec" aria-label="Decrease font size">A−</button>
+          <button type="button" class="btn btn--secondary btn--sm" id="font-inc" aria-label="Increase font size">A+</button>
+          <button type="button" class="btn btn--secondary btn--sm" id="close-reader">Close</button>
+        </div>
+      </div>
+      <h2 id="reader-title" style="margin:0 0 12px; font-family:var(--font-display); font-weight:800; line-height:1.25;"></h2>
+      <p id="reader-body" style="color:var(--ink-muted); line-height:1.75; margin:0 0 20px;"></p>
+      <div style="display:flex; flex-wrap:wrap; gap:10px; padding-top:14px; border-top:1px solid var(--border);">
+        <a id="reader-live-link" class="btn btn--primary btn--sm" href="#" target="_blank" rel="noopener">Read Full Post on deepakdeon.in ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <footer id="site-footer"></footer>
+
+  <script type="module">
+    import { ARTICLE_CATEGORIES } from '../assets/js/data.js';
+    import { ICONS } from '../assets/js/main.js';
+
+    const catSummary = document.getElementById('cat-summary');
+    catSummary.innerHTML = ARTICLE_CATEGORIES.map(c => `
+      <button type="button" class="bento-card col-3 col-6" data-jump="${c.id}" style="text-align:left; grid-column: span 3;">
+        <div style="display:flex; align-items:center; justify-content:space-between; width:100%;">
+          <span class="badge badge--${c.accent}">${c.count}</span>
+        </div>
+        <div>
+          <div style="font-family:var(--font-display); font-weight:800; font-size:1.1rem;">${c.name}</div>
+          <div style="font-family:var(--font-mono); font-size:0.76rem; color:var(--ink-muted); margin-top:4px;">${c.reads}</div>
+        </div>
+      </button>
+    `).join('');
+
+    // Fix 3-col responsiveness on desktop for summary cards
+    const style = document.createElement('style');
+    style.textContent = `
+      @media (max-width: 960px) { #cat-summary > button { grid-column: span 6 !important; } }
+      @media (max-width: 560px) { #cat-summary > button { grid-column: span 12 !important; } }
+    `;
+    document.head.appendChild(style);
+
+    let currentCat = 'all';
+    let currentQuery = '';
+
+    // Support URL hash like #android, #telegram, #reels, #memories
+    const hashCat = window.location.hash.replace('#', '');
+    if (ARTICLE_CATEGORIES.some(c => c.id === hashCat)) {
+      currentCat = hashCat;
+      document.querySelectorAll('#article-filters .chip').forEach(ch => {
+        ch.classList.toggle('is-active', ch.dataset.cat === currentCat);
+      });
+    }
+
+    const listEl = document.getElementById('article-list');
+    const allArticles = ARTICLE_CATEGORIES.flatMap(cat =>
+      cat.articles.map(a => ({ ...a, catId: cat.id, catName: cat.name, accent: cat.accent }))
+    );
+
+    function renderList() {
+      const q = currentQuery.trim().toLowerCase();
+      const filtered = allArticles.filter(a => {
+        const matchCat = currentCat === 'all' || a.catId === currentCat;
+        const matchQ = !q || `${a.title} ${a.excerpt} ${a.catName}`.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      listEl.innerHTML = filtered.length
+        ? filtered.map((a, i) => `
+            <button type="button" class="article-row" data-idx="${i}" style="width:100%; text-align:left;">
+              <div class="article-row__left">
+                <span class="article-row__num">${a.num}</span>
+                <div>
+                  <div class="article-row__title">${a.title}</div>
+                  <div style="font-size:0.84rem; color:var(--ink-muted); margin-top:3px;">${a.excerpt}</div>
+                </div>
+              </div>
+              <div style="display:flex; align-items:center; gap:8px; flex-shrink:0;">
+                <span class="badge badge--${a.accent}">${a.catName}</span>
+                <span class="article-row__meta">${a.readTime}</span>
+                ${ICONS.arrowUpRight}
+              </div>
+            </button>
+          `).join('')
+        : `<div class="bento-card" style="text-align:center; color:var(--ink-muted);">No articles match "${currentQuery}".</div>`;
+
+      listEl.querySelectorAll('.article-row').forEach((btn, idx) => {
+        btn.addEventListener('click', () => openReader(filtered[idx]));
+      });
+    }
+
+    // Reader Modal
+    const readerModal = document.getElementById('reader-modal');
+    const readerBody = document.getElementById('reader-body');
+    let readerSize = 16;
+
+    function openReader(article) {
+      document.getElementById('reader-meta').textContent = `${article.catName} · ${article.date} · ${article.readTime}`;
+      document.getElementById('reader-title').textContent = article.title;
+      readerBody.textContent = article.excerpt;
+      readerBody.style.fontSize = `${readerSize}px`;
+      document.getElementById('reader-live-link').href = article.liveUrl;
+      readerModal.classList.add('is-open');
+    }
+
+    document.getElementById('font-inc').addEventListener('click', () => {
+      readerSize = Math.min(22, readerSize + 2);
+      readerBody.style.fontSize = `${readerSize}px`;
+    });
+    document.getElementById('font-dec').addEventListener('click', () => {
+      readerSize = Math.max(14, readerSize - 2);
+      readerBody.style.fontSize = `${readerSize}px`;
+    });
+    document.getElementById('close-reader').addEventListener('click', () => readerModal.classList.remove('is-open'));
+    readerModal.addEventListener('click', (e) => { if (e.target === readerModal) readerModal.classList.remove('is-open'); });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && readerModal.classList.contains('is-open')) {
+        readerModal.classList.remove('is-open');
+      }
+    });
+
+    function setCat(catId) {
+      currentCat = catId;
+      document.querySelectorAll('#article-filters .chip').forEach(c => c.classList.toggle('is-active', c.dataset.cat === catId));
+      renderList();
+    }
+
+    document.getElementById('article-filters').addEventListener('click', (e) => {
+      const btn = e.target.closest('.chip');
+      if (btn) setCat(btn.dataset.cat);
+    });
+    catSummary.addEventListener('click', (e) => {
+      const card = e.target.closest('[data-jump]');
+      if (card) setCat(card.dataset.jump);
+    });
+    document.getElementById('article-search').addEventListener('input', (e) => {
+      currentQuery = e.target.value;
+      renderList();
+    });
+
+    renderList();
+  </script>
+  <script type="module" src="../assets/js/main.js"></script>
+</body>
+</html>
