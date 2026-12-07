@@ -3,10 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Deepak Deon — Android Developer, Web Builder & Content Creator</title>
+  <title>Deepak Deon — Android Developer, Web Builder &amp; Content Creator</title>
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/icons/icon-192.png">
   <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png">
-  <meta name="description" content="Portfolio of Deepak Deon (DEON.) from Kochi, Kerala — Android apps, privacy-first web tools, tech articles, and reels in Malayalam & English.">
+  <meta name="description" content="Portfolio of Deepak Deon (DEON.) from Kochi, Kerala — Android apps, privacy-first web tools, tech articles, and reels in Malayalam &amp; English.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Deepak Deon — Android Developer, Web Builder &amp; Content Creator">
+  <meta property="og:description" content="Android developer, web builder and technology content creator. I create practical digital products and share technology knowledge with the world.">
+  <meta property="og:url" content="https://deepakdeon.in/">
+  <meta property="og:image" content="https://deepakdeon.in/assets/icons/icon-512.png">
+  <meta name="theme-color" content="#080B12">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Malayalam:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -18,55 +24,46 @@
   <header id="site-header"></header>
 
   <main>
-    <!-- Hero — open editorial -->
+    <!-- Hero — typography-first -->
     <section class="hero" id="home">
       <div class="container">
-        <div class="hero__meta hero-fade">
+        <div class="hero__eyebrow hero-fade">
+          <span class="eyebrow">Android Developer · Web Builder · Tech Creator</span>
           <span class="status-pill">
             <span class="status-dot"></span>
-            <span>hello there · kochi, kerala</span>
+            <span>Available for select projects</span>
           </span>
         </div>
         <h1 class="hero-title">
           <span class="hero-line"><span>Deepak</span></span>
-          <span class="hero-line"><span class="hero-title__outline" id="deon-easter" title="Click to cycle accent">Deon</span></span>
-          <span class="hero-line"><span>Here<span class="hero-title__dot">.</span></span></span>
+          <span class="hero-line"><span>Deon<span class="hero-title__dot">.</span></span></span>
         </h1>
-        <div class="hero__intro">
-          <p class="hero-role hero-fade hero-fade--2">
-            Hi! I'm Deepak Deon — a <span class="role-rotator" id="role-rotator">Android developer</span> building practical apps, privacy-first web tools, and Malayalam &amp; English tech content.
-          </p>
-          <div class="hero-ctas hero-fade hero-fade--2">
-            <a href="#work" class="btn btn--primary">Explore Apps &amp; Web ↓</a>
-            <a href="./new/index.html" class="btn btn--secondary">What's New</a>
-            <a href="#contact" class="btn btn--secondary">Get in Touch</a>
-          </div>
+        <p class="hero__support hero-fade hero-fade--2">I build things for the digital world.</p>
+        <p class="hero__desc hero-fade hero-fade--2">Android developer, web builder and technology content creator. I create practical digital products and share technology knowledge with the world.</p>
+        <div class="hero-ctas hero-fade hero-fade--2">
+          <a href="#apps" class="btn btn--primary">Explore My Work ↓</a>
+          <a href="#contact" class="btn btn--secondary">Get in Touch</a>
+        </div>
+        <div class="hero__socials hero-fade hero-fade--3">
+          <a href="https://instagram.com/deepak.deon" target="_blank" rel="noopener">Instagram ↗</a>
+          <a href="https://t.me/DeonWrites" target="_blank" rel="noopener">Telegram ↗</a>
+          <a href="https://github.com/d30n" target="_blank" rel="noopener">GitHub ↗</a>
+          <a href="mailto:deepakdeon@yahoo.com">Email ↗</a>
+        </div>
+        <div class="hero__meta hero-fade hero-fade--3">
+          <span>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            Kerala, India
+          </span>
+          <span>10 Android apps · 7 web projects</span>
         </div>
         <div class="hero__scroll hero-fade hero-fade--3">Scroll to explore</div>
         <div class="stats-strip hero-fade hero-fade--3" id="stats-grid"></div>
       </div>
-      <div class="marquee hero-fade hero-fade--3" aria-hidden="true">
-        <div class="marquee__track">
-          <span>Android Apps <b>·</b></span><span>Web Tools <b>·</b></span><span>Telegram Bots <b>·</b></span><span>Malayalam Tech <b>·</b></span><span>Reels <b>·</b></span><span>Memories <b>·</b></span><span>Privacy First <b>·</b></span><span>Open Source <b>·</b></span>
-          <span>Android Apps <b>·</b></span><span>Web Tools <b>·</b></span><span>Telegram Bots <b>·</b></span><span>Malayalam Tech <b>·</b></span><span>Reels <b>·</b></span><span>Memories <b>·</b></span><span>Privacy First <b>·</b></span><span>Open Source <b>·</b></span>
-        </div>
-      </div>
-    </section>
-
-    <!-- Latest drops -->
-    <section class="section section--tight">
-      <div class="container">
-        <div class="ed-head reveal">
-          <span class="ed-index">Latest drops</span>
-          <h2 class="ed-title">Fresh off the workbench</h2>
-          <a href="./new/index.html" class="ed-more u-link">See the full feed →</a>
-        </div>
-        <div class="ed-list reveal" id="latest-drops"></div>
-      </div>
     </section>
 
     <!-- Featured Android Apps -->
-    <section class="section" id="work">
+    <section class="section" id="apps">
       <div class="container">
         <div class="ed-head reveal">
           <span class="ed-index">01 — Android engineering</span>
@@ -76,87 +73,84 @@
         </div>
 
         <div class="filter-bar reveal">
-          <div class="chips" id="home-app-filters" role="tablist" aria-label="Filter featured apps">
-            <button class="chip is-active" data-filter="Featured">Featured</button>
-            <button class="chip" data-filter="Finance">Finance</button>
-            <button class="chip" data-filter="Widgets">Widgets</button>
-            <button class="chip" data-filter="Utilities">Utilities</button>
-            <button class="chip" data-filter="Social & Media">Social &amp; Media</button>
-          </div>
+          <div class="chips" id="home-app-filters" role="tablist" aria-label="Filter featured apps"></div>
         </div>
 
-        <div class="ed-list reveal" id="home-apps-grid"></div>
+        <div class="work-grid reveal" id="home-apps-grid"></div>
       </div>
     </section>
 
-    <!-- Featured Web Projects -->
-    <section class="section">
+    <!-- Web Projects -->
+    <section class="section" id="websites">
       <div class="container">
         <div class="ed-head reveal">
           <span class="ed-index">02 — Web builds &amp; browser tools</span>
-          <h2 class="ed-title">Shipped Web Projects</h2>
+          <h2 class="ed-title">Web Projects</h2>
           <p class="ed-lede">Client booking sites, live Google Sheets scoreboards, and 100% client-side privacy tools in English &amp; Malayalam.</p>
           <a href="./websites/index.html" class="ed-more u-link">View all 7 web projects →</a>
         </div>
 
-        <div class="ed-features reveal" id="home-web-grid"></div>
+        <div class="site-grid reveal" id="home-web-grid"></div>
       </div>
     </section>
 
-    <!-- Popular Reels -->
-    <section class="section" id="reels">
+    <!-- Content Creator -->
+    <section class="section" id="creator">
       <div class="container">
         <div class="ed-head reveal">
-          <span class="ed-index">03 — Most loved on Instagram</span>
-          <h2 class="ed-title">Popular Reels</h2>
-          <p class="ed-lede">50K+ community built through bite-sized Malayalam &amp; English tech tutorials.</p>
+          <span class="ed-index">03 — Content creator</span>
+          <h2 class="ed-title">Content Creator</h2>
+          <p class="ed-lede">Bite-sized Malayalam &amp; English tech tutorials on Instagram, and a Telegram community that reads, watches and builds along.</p>
         </div>
 
-        <div class="filter-bar reveal">
-          <div class="inline-search">
-            <span class="inline-search__icon">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-            </span>
-            <input type="search" id="home-reel-search" placeholder="Filter 25 reels...">
-          </div>
-        </div>
+        <div class="creator-stats reveal" id="creator-stats"></div>
 
+        <div class="creator-reels-head reveal">
+          <h3>Most loved reels</h3>
+          <a href="./articles/index.html#reels" class="u-link">Browse all reels →</a>
+        </div>
         <div class="reels-strip reveal" id="home-reels-strip"></div>
+
+        <div class="creator-cta reveal">
+          <a class="btn btn--primary" href="https://instagram.com/deepak.deon" target="_blank" rel="noopener">Follow on Instagram ↗</a>
+          <a class="btn btn--secondary" href="https://t.me/DeonWrites" target="_blank" rel="noopener">Join DeonWrites on Telegram ↗</a>
+        </div>
       </div>
     </section>
 
-    <!-- Articles & Stories -->
+    <!-- Articles & Memories -->
     <section class="section" id="articles">
       <div class="container">
         <div class="ed-head reveal">
-          <span class="ed-index">04 — Articles &amp; memoirs</span>
-          <h2 class="ed-title">Read &amp; Explore</h2>
-          <p class="ed-lede">273+ tech guides, Telegram deep-dives, reel companions, and personal Malayalam stories.</p>
-          <a href="./articles/index.html" class="ed-more u-link">Browse article hub →</a>
+          <span class="ed-index">04 — Articles &amp; memories</span>
+          <h2 class="ed-title">Articles &amp; Memories</h2>
+          <p class="ed-lede">191 articles &amp; stories across Android, Telegram, Reels and Memories — 380K+ reads and counting.</p>
+          <a href="./articles/index.html" class="ed-more u-link">Browse all articles →</a>
         </div>
 
         <div class="ed-list reveal" id="home-articles-grid"></div>
       </div>
     </section>
 
-    <!-- About & Connect -->
+    <!-- About -->
     <section class="section" id="about">
       <div class="container">
         <div class="ed-head reveal">
           <span class="ed-index">05 — Behind the screen</span>
-          <h2 class="ed-title">About &amp; Connect</h2>
+          <h2 class="ed-title">About</h2>
         </div>
 
         <div class="ed-about reveal">
           <div class="ed-about__label">
-            <span class="eyebrow">// a little about myself</span>
-            <h3 class="app-card__title" style="font-size:1.35rem;">From Android Community posts to shipping apps &amp; stories</h3>
+            <span class="eyebrow">Deepak Deon</span>
+            <p style="color:var(--ink-muted); line-height:1.7; margin:8px 0 0;">Android developer, web builder &amp; technology content creator from Kochi, Kerala.</p>
           </div>
           <div>
+            <h3 class="ed-about__subtitle">From Android Community posts to shipping apps &amp; stories</h3>
             <div class="ed-about__bio" id="about-bio-card"></div>
             <div class="ed-craft">
-              <span class="badge badge--accent">Android / Kotlin</span>
-              <span class="badge badge--violet">Web Utilities</span>
+              <span class="badge badge--accent">Android Development</span>
+              <span class="badge badge--violet">Web Development</span>
               <span class="badge badge--cyan">Telegram Bots</span>
               <span class="badge badge--pink">Bilingual EN/ML</span>
               <span class="badge">UI Design</span>
@@ -179,7 +173,7 @@
       <div class="container">
         <div class="ed-head reveal">
           <span class="ed-index">06 — Got something in mind?</span>
-          <h2 class="ed-title">Reach Out</h2>
+          <h2 class="ed-title">Contact</h2>
         </div>
         <p class="ed-contact-lede reveal">Available for app &amp; web builds, brand collaborations, <em>or just saying hi from Kochi.</em></p>
         <div class="contact-list reveal" id="contact-grid"></div>
@@ -190,27 +184,10 @@
   <footer id="site-footer"></footer>
 
   <script type="module">
-    import { PROFILE, APPS, WEBSITES, REELS, ARTICLE_CATEGORIES, WHATS_NEW, SOCIALS, CONTACTS } from './assets/js/data.js';
+    import { PROFILE, APPS, WEBSITES, REELS, REELS_ALL, ARTICLE_CATEGORIES, SOCIALS, CONTACTS } from './assets/js/data.js';
     import { renderAppCard, renderWebCard, ICONS, resolvePath } from './assets/js/main.js';
 
-    // Role rotator
-    const roleEl = document.getElementById('role-rotator');
-    let roleIdx = 0;
-    setInterval(() => {
-      roleIdx = (roleIdx + 1) % PROFILE.roles.length;
-      roleEl.textContent = PROFILE.roles[roleIdx];
-    }, 2600);
-
-    // Fun interactive outline word accent cycler
-    const deonWord = document.getElementById('deon-easter');
-    const accents = ['var(--accent)', 'var(--violet)', 'var(--cyan)', 'var(--pink)'];
-    let accIdx = 0;
-    deonWord?.addEventListener('click', () => {
-      accIdx = (accIdx + 1) % accents.length;
-      deonWord.style.webkitTextStrokeColor = accents[accIdx];
-    });
-
-    // Stats strip with count-up data
+    // Hero stats strip with count-up data (verified: 50K+ IG, 15K+ TG, 17 builds, 380K+ reads)
     document.getElementById('stats-grid').innerHTML = PROFILE.stats.map(s => {
       const m = s.value.match(/^(\d+)(.*)$/);
       const num = m ? m[1] : s.value;
@@ -223,20 +200,13 @@
       </a>
     `;}).join('');
 
-    // Latest drops — editorial rows
-    document.getElementById('latest-drops').innerHTML = WHATS_NEW.slice(0, 3).map((item, i) => `
-      <a class="ed-drop-row stagger-item" style="--i:${i}" href="${item.href.startsWith('/') ? '.' + item.href + 'index.html' : item.href}" ${item.href.startsWith('http') ? 'target="_blank" rel="noopener"' : ''}>
-        <span class="ed-drop-row__num">0${i + 1}</span>
-        <div>
-          <h3 class="ed-drop-row__title">${item.title}</h3>
-          <div class="ed-drop-row__sub">${item.summary}</div>
-        </div>
-        <span class="ed-drop-row__meta"><span class="badge badge--${item.accent}">${item.tag}</span><span>${item.date}</span>${ICONS.arrowUpRight}</span>
-      </a>
-    `).join('');
-
-    // Featured Apps Filter
+    // Featured Apps + filter chips (categories derived from data)
     const appsGrid = document.getElementById('home-apps-grid');
+    const appCats = [...new Set(APPS.map(a => a.category))];
+    const filtersEl = document.getElementById('home-app-filters');
+    filtersEl.innerHTML = ['Featured', ...appCats].map((f, i) =>
+      `<button type="button" class="chip${i === 0 ? ' is-active' : ''}" data-filter="${f}">${f}</button>`
+    ).join('');
     function drawHomeApps(filter) {
       const list = filter === 'Featured'
         ? APPS.filter(a => a.featured)
@@ -244,40 +214,50 @@
       appsGrid.innerHTML = list.slice(0, 4).map((a, i) => renderAppCard(a, i)).join('');
     }
     drawHomeApps('Featured');
-    document.getElementById('home-app-filters').addEventListener('click', (e) => {
+    filtersEl.addEventListener('click', (e) => {
       const btn = e.target.closest('.chip');
       if (!btn) return;
-      document.querySelectorAll('#home-app-filters .chip').forEach(c => c.classList.remove('is-active'));
+      filtersEl.querySelectorAll('.chip').forEach(c => c.classList.remove('is-active'));
       btn.classList.add('is-active');
       drawHomeApps(btn.dataset.filter);
     });
 
-    // Featured Websites
+    // Featured Websites (3)
     document.getElementById('home-web-grid').innerHTML = WEBSITES
       .filter(w => w.featured)
       .map((w, i) => renderWebCard(w, i))
       .join('');
 
-    // Reels strip + live filter
-    const reelsStrip = document.getElementById('home-reels-strip');
-    function drawReels(q = '') {
-      const query = q.trim().toLowerCase();
-      const filtered = query ? REELS.filter(r => `${r.title} ${r.tag}`.toLowerCase().includes(query)) : REELS;
-      reelsStrip.innerHTML = filtered.length
-        ? filtered.map((r, i) => `
-            <a class="reel-card stagger-item" style="--i:${i}" href="${r.url}" target="_blank" rel="noopener">
-              ${r.thumb ? `<img class="reel-card__thumb" src="${resolvePath(r.thumb)}" alt="" loading="lazy">` : ''}
-              <h3 class="reel-card__title">${r.title}</h3>
-              <div class="reel-card__meta">
-                <span class="badge badge--pink">${r.tag}</span>
-                <span class="reel-card__likes">♥ ${r.likes}</span>
-              </div>
-            </a>
-          `).join('')
-        : `<div style="padding:24px; color:var(--ink-muted);">No reels match "${q}".</div>`;
-    }
-    drawReels();
-    document.getElementById('home-reel-search').addEventListener('input', (e) => drawReels(e.target.value));
+    // Creator stats — verified numbers only (50K+ IG, 15K+ TG, 84 reels, top reel likes)
+    const topReel = REELS[0];
+    const creatorStats = [
+      { value: '50K+', label: 'Instagram followers', href: 'https://instagram.com/deepak.deon' },
+      { value: '15K+', label: 'Telegram subscribers', href: 'https://t.me/DeonWrites' },
+      { value: String(REELS_ALL.length), label: 'Reels published', href: './articles/index.html#reels' },
+      { value: topReel.likes, label: 'Likes on top reel', href: topReel.url }
+    ];
+    document.getElementById('creator-stats').innerHTML = creatorStats.map(s => {
+      const m = s.value.match(/^(\d+)(.*)$/);
+      const num = m ? m[1] : s.value;
+      const suffix = m ? m[2] : '';
+      return `
+      <a class="stat-strip__item" href="${s.href}" ${s.href.startsWith('http') ? 'target="_blank" rel="noopener"' : ''}>
+        <div class="stat-strip__num" data-count="${num}" data-suffix="${suffix}">${s.value}</div>
+        <div class="stat-strip__label">${s.label}</div>
+      </a>
+    `;}).join('');
+
+    // Most loved reels — top 8 by likes
+    document.getElementById('home-reels-strip').innerHTML = REELS.slice(0, 8).map((r, i) => `
+      <a class="reel-card stagger-item" style="--i:${i}" href="${r.url}" target="_blank" rel="noopener">
+        ${r.thumb ? `<img class="reel-card__thumb" src="${resolvePath(r.thumb)}" alt="" loading="lazy">` : ''}
+        <h3 class="reel-card__title">${r.title}</h3>
+        <div class="reel-card__meta">
+          <span class="badge badge--pink">${r.tag}</span>
+          <span class="reel-card__likes">♥ ${r.likes}</span>
+        </div>
+      </a>
+    `).join('');
 
     // Article Category index — editorial rows
     document.getElementById('home-articles-grid').innerHTML = ARTICLE_CATEGORIES.map((cat, i) => `

@@ -2408,9 +2408,11 @@ export const SOCIALS = [
 ];
 
 export const CONTACTS = [
-  { title: "WhatsApp", sub: "Quick chat for projects & collabs", action: "Message", url: "https://wa.me/919995376638?text=Hi%20Deon" },
+  { title: "Instagram", sub: "@deepak.deon · tech reels & updates", action: "Follow", url: "https://instagram.com/deepak.deon" },
   { title: "Telegram", sub: "Direct DM at @Deonnn", action: "Open TG", url: "https://t.me/Deonnn?text=Hi%20Deon" },
   { title: "Email", sub: "deepakdeon@yahoo.com", action: "Send Mail", url: "mailto:deepakdeon@yahoo.com" },
+  { title: "GitHub", sub: "@D30N · open-source apps & websites", action: "Visit", url: "https://github.com/d30n" },
+  { title: "WhatsApp", sub: "Quick chat for projects & collabs", action: "Message", url: "https://wa.me/919995376638?text=Hi%20Deon" },
   { title: "Anonymous Message", sub: "Drop feedback, questions, or ideas", action: "Open Form", url: "https://forms.gle/ByYMNTRxcHeC2mDz5" },
   { title: "Buy me a coffee", sub: "Your tips keep everything free", action: "Support", url: "#", coffee: true }
 ];
