@@ -322,11 +322,63 @@ function initGlobalSearch() {
   });
 }
 
+/* ---------- Buy me a coffee / Support my work ---------- */
+function initCoffeeModal() {
+  const modal = document.createElement('div');
+  modal.className = 'modal-backdrop';
+  modal.id = 'coffee-modal';
+  modal.innerHTML = `
+    <div class="modal-panel coffee-panel" role="dialog" aria-modal="true" aria-label="Support my work">
+      <button type="button" class="coffee-close" id="close-coffee" aria-label="Close">&times;</button>
+      <h2>Enjoying my work?</h2>
+      <p>Everything here is free. Your tips keep it going.</p>
+      <div class="coffee-upi-row">
+        <span class="coffee-upi-id">deepakdeon@ptyes</span>
+        <button type="button" class="btn btn--secondary btn--sm" id="copy-upi">Copy</button>
+      </div>
+      <a class="coffee-upi" href="upi://pay?pa=deepakdeon@ptyes&amp;pn=DeonWrites&amp;cu=INR&amp;tn=DeonWrites%20Support">Pay by UPI</a>
+      <a class="coffee-buy" href="https://buymeacoffee.com/deepakdeon" target="_blank" rel="noopener">☕ Buy me a coffee</a>
+    </div>
+  `;
+  document.body.appendChild(modal);
+
+  const openModal = (e) => { if (e) e.preventDefault(); modal.classList.add('is-open'); };
+  const closeModal = () => modal.classList.remove('is-open');
+
+  document.addEventListener('click', (e) => {
+    const trigger = e.target.closest('[data-coffee-open]');
+    if (trigger) openModal(e);
+  });
+  document.getElementById('close-coffee').addEventListener('click', closeModal);
+  modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal.classList.contains('is-open')) closeModal();
+  });
+
+  const copyBtn = document.getElementById('copy-upi');
+  copyBtn.addEventListener('click', async () => {
+    const upiId = 'deepakdeon@ptyes';
+    try {
+      await navigator.clipboard.writeText(upiId);
+    } catch (err) {
+      const ta = document.createElement('textarea');
+      ta.value = upiId;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+    }
+    copyBtn.textContent = 'Copied ✓';
+    setTimeout(() => { copyBtn.textContent = 'Copy'; }, 2000);
+  });
+}
+
 /* ---------- Boot ---------- */
 initTheme();
 document.addEventListener('DOMContentLoaded', () => {
   renderChrome();
   applyTheme(localStorage.getItem('deon_theme') || 'dark');
   initGlobalSearch();
+  initCoffeeModal();
   initReveal();
 });

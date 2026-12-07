@@ -2422,5 +2422,6 @@ export const CONTACTS = [
   { title: "WhatsApp", sub: "Quick chat for projects & collabs", action: "Message", url: "https://wa.me/919995376638?text=Hi%20Deon" },
   { title: "Telegram", sub: "Direct DM at @Deonnn", action: "Open TG", url: "https://t.me/Deonnn?text=Hi%20Deon" },
   { title: "Email", sub: "deepakdeon@yahoo.com", action: "Send Mail", url: "mailto:deepakdeon@yahoo.com" },
-  { title: "Anonymous Message", sub: "Drop feedback, questions, or ideas", action: "Open Form", url: "https://forms.gle/ByYMNTRxcHeC2mDz5" }
+  { title: "Anonymous Message", sub: "Drop feedback, questions, or ideas", action: "Open Form", url: "https://forms.gle/ByYMNTRxcHeC2mDz5" },
+  { title: "Buy me a coffee", sub: "Your tips keep everything free", action: "Support", url: "#", coffee: true }
 ];
