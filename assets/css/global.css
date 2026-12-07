@@ -234,45 +234,9 @@ button {
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* ---------- Slow keyword marquee ---------- */
-.marquee {
-  overflow: hidden;
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-  padding: 16px 0;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-}
-
-.marquee__track {
-  display: flex;
-  width: max-content;
-  gap: 0;
-  animation: marquee-scroll 36s linear infinite;
-}
-
-.marquee:hover .marquee__track {
-  animation-play-state: paused;
-}
-
-.marquee__track span {
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 1.05rem;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  color: var(--ink-dim);
-  padding: 0 22px;
-  white-space: nowrap;
-}
-
-.marquee__track span b {
-  color: var(--accent);
-  font-weight: 800;
-}
-
-@keyframes marquee-scroll {
-  to { transform: translateX(-50%); }
+::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
 }
 
 /* ---------- Scroll Reveal — Safe by default, never traps elements invisible ---------- */
@@ -300,7 +264,6 @@ button {
     opacity: 1;
     transform: none;
   }
-  .marquee__track { animation: none; }
   .reveal.is-visible .stagger-item { animation: none; }
 }
 
