@@ -4,6 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Deepak Deon — Android Developer, Web Builder & Content Creator</title>
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png">
   <meta name="description" content="Portfolio of Deepak Deon (DEON.) from Kochi, Kerala — Android apps, privacy-first web tools, tech articles, and reels in Malayalam & English.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -185,7 +187,7 @@
 
   <script type="module">
     import { PROFILE, APPS, WEBSITES, REELS, ARTICLE_CATEGORIES, WHATS_NEW, SOCIALS, CONTACTS } from './assets/js/data.js';
-    import { renderAppCard, renderWebCard, ICONS } from './assets/js/main.js';
+    import { renderAppCard, renderWebCard, ICONS, resolvePath } from './assets/js/main.js';
 
     // Role rotator
     const roleEl = document.getElementById('role-rotator');
@@ -207,6 +209,7 @@
     // Stats Bento
     document.getElementById('stats-grid').innerHTML = PROFILE.stats.map(s => `
       <a class="stat-card stat-card--${s.accent}" href="${s.href.startsWith('/') ? '.' + s.href + 'index.html' : s.href}" ${s.href.startsWith('http') ? 'target="_blank" rel="noopener"' : ''}>
+        ${s.icon ? `<img class="stat-card__icon" src="${resolvePath(s.icon)}" alt="" loading="lazy">` : ''}
         <div class="stat-card__num">${s.value}</div>
         <div class="stat-card__label">${s.label}</div>
       </a>
@@ -257,6 +260,7 @@
       reelsStrip.innerHTML = filtered.length
         ? filtered.map(r => `
             <a class="reel-card" href="${r.url}" target="_blank" rel="noopener">
+              ${r.thumb ? `<img class="reel-card__thumb" src="${resolvePath(r.thumb)}" alt="" loading="lazy">` : ''}
               <div class="reel-card__top">
                 <span class="badge badge--pink">${r.tag}</span>
                 <span class="reel-card__likes">♥ ${r.likes}</span>

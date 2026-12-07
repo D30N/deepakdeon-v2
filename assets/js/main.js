@@ -1,4 +1,4 @@
-import { PROFILE, APPS, WEBSITES, REELS, ARTICLE_CATEGORIES } from './data.js';
+import { PROFILE, APPS, WEBSITES, REELS, REELS_ALL, ARTICLE_CATEGORIES } from './data.js';
 
 /**
  * Resolve path relative to current page root depth via <body data-root="." | "..">
@@ -169,7 +169,7 @@ export function renderAppCard(app) {
       <div>
         <div class="app-card__head">
           <div class="app-card__id">
-            <div class="app-icon" style="${accentColors[app.accent] || accentColors.lime}">${app.initials}</div>
+            <div class="app-icon" style="${accentColors[app.accent] || accentColors.lime}">${app.icon ? `<img src="${resolvePath(app.icon)}" alt="${app.name} icon" loading="lazy">` : app.initials}</div>
             <div>
               <h3 class="app-card__title">${app.name}</h3>
               <div class="app-card__cat">${app.category}</div>
@@ -206,13 +206,24 @@ export function renderWebCard(site) {
           <span class="browser-dot browser-dot--g"></span>
           <span class="browser-frame__url">${site.displayUrl}</span>
         </div>
+        ${site.preview ? `
+        <div class="browser-preview browser-preview--img">
+          <img src="${resolvePath(site.preview)}" alt="${site.name} preview" loading="lazy">
+          <div class="browser-preview__overlay">
+            <span class="badge" style="width:fit-content; border-color:rgba(255,255,255,0.16); color:${site.previewAccent}">${site.type}</span>
+            <div>
+              <div style="font-family:var(--font-display); font-weight:800; font-size:1.15rem; color:#f3f1ec; line-height:1.2;">${site.previewHeadline}</div>
+              <div style="font-size:0.78rem; color:rgba(243,241,236,0.72); margin-top:4px;">${site.short}</div>
+            </div>
+          </div>
+        </div>` : `
         <div class="browser-preview" style="background:${site.previewTheme}">
           <span class="badge" style="width:fit-content; border-color:rgba(255,255,255,0.16); color:${site.previewAccent}">${site.type}</span>
           <div>
             <div style="font-family:var(--font-display); font-weight:800; font-size:1.15rem; color:#f3f1ec; line-height:1.2;">${site.previewHeadline}</div>
             <div style="font-size:0.78rem; color:rgba(243,241,236,0.72); margin-top:4px;">${site.short}</div>
           </div>
-        </div>
+        </div>`}
       </div>
       <div class="web-card__body">
         <div>
@@ -252,16 +263,18 @@ function initGlobalSearch() {
   `;
   document.body.appendChild(modal);
 
+  const allReels = [...REELS, ...REELS_ALL.filter(r => !REELS.some(x => x.url === r.url))];
   const index = [
     ...APPS.map(a => ({ type: 'App', badge: 'lime', title: `${a.name} (${a.version})`, sub: a.short, href: resolvePath('apps/index.html') })),
     ...WEBSITES.map(w => ({ type: 'Website', badge: 'violet', title: w.name, sub: w.short, href: w.url, external: true })),
-    ...REELS.map(r => ({ type: 'Reel', badge: 'pink', title: r.title, sub: `${r.likes} likes · ${r.tag}`, href: r.url, external: true })),
+    ...allReels.map(r => ({ type: 'Reel', badge: 'pink', title: r.title, sub: r.likes ? `${r.likes} likes · ${r.tag}` : 'Instagram Reel', href: r.url, external: true })),
     ...ARTICLE_CATEGORIES.flatMap(cat => cat.articles.map(art => ({
       type: cat.name,
       badge: cat.accent,
       title: art.title,
       sub: art.excerpt,
-      href: resolvePath(`articles/index.html#${cat.id}`)
+      href: art.liveUrl,
+      external: true
     })))
   ];
 

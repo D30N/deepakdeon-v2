@@ -4,6 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Articles &amp; Memories — Deepak Deon (DEON.)</title>
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
   <meta name="description" content="Malayalam & English tech guides, Telegram deep-dives, Reel breakdowns, and personal stories by Deepak Deon.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -156,7 +158,7 @@
     let readerSize = 16;
 
     function openReader(article) {
-      document.getElementById('reader-meta').textContent = `${article.catName} · ${article.date} · ${article.readTime}`;
+      document.getElementById('reader-meta').textContent = [article.catName, article.date, article.readTime].filter(Boolean).join(' · ');
       document.getElementById('reader-title').textContent = article.title;
       readerBody.textContent = article.excerpt;
       readerBody.style.fontSize = `${readerSize}px`;
